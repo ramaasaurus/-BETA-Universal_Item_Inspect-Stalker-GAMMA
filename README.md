@@ -1,5 +1,6 @@
 # Universal Item Inspect — S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
+<<<<<<< HEAD
 **Status:** Beta / WIP · **Type:** in-game item inspection mod · **Focus:** food, drinks, medicine, and mutant meat
 
 > A personal modding project. It is still being tested in game, and some item assets or poses need more work.
@@ -66,6 +67,15 @@ Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`,
 8. [ ] Buat daftar item per section yang masih berantakan, memakai asset yang salah, atau belum menampilkan item saat inspect.
 9. [ ] Rapikan metadata GitHub: deskripsi singkat repository, topics, serta info status/download yang sesuai.
 
+=======
+**S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. — Modding Notes & Progress (WIP)**
+>
+> **AI Disclaimer (EN):** All notes, drafts, configs, and code changes in this repository are 100% AI-generated / AI-assisted (including Google Antigravity) because the author does not know how to code. If you would like to help, fix things, or contribute via an Issue or Pull Request, feel free to do so.
+>
+> **AI Disclaimer (UK):** Усі нотатки, чернетки, конфіги та зміни коду в цьому репозиторії повністю створено за допомогою ШІ (зокрема Google Antigravity), оскільки автор не вміє програмувати. Якщо хочете допомогти, виправити щось або зробити внесок через Issue чи Pull Request — ласкаво просимо.
+>
+>**AI Disclaimer (ID):** Catatan, draf, konfigurasi, dan perubahan kode di repositori ini sepenuhnya dibuat dengan bantuan AI (termasuk Google Antigravity) karena pembuatnya tidak bisa ngoding. Jika ada yang ingin membantu, mengoreksi, atau berkontribusi lewat *Issue* atau *Pull Request*, silakan saja.
+>>>>>>> dd3e60bc8dc9597753315fdfddf2be0938eb969d
 ---
 
 ## English
@@ -155,6 +165,7 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 - `gamedata/configs/mod_system_uni_inspect_live.ltx` — позиції з Live Editor і стан чеклисту.
 - `gamedata/scripts/uni_inspect.script`, `uni_inspect_mcm.script`, `uni_inspect_tuner.script` та `uni_inspect_categories.script` — логіка огляду, MCM, редактор і категорії.
 
+<<<<<<< HEAD
 > Не видаляйте `mod_system_uni_inspect.ltx`: категорії використовують базовий HUD і хуки предметів із цього файлу.
 
 ### Предмети, які ще треба перевірити
@@ -185,3 +196,29 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 7. [ ] Розглянути подальший поділ логіки/конфігів за категоріями: їжа, напої, медичні предмети, м'ясо мутантів і страви з м'яса мутантів.
 8. [ ] Скласти список предметів у кожній секції з поганим виглядом, неправильною моделлю або без моделі під час огляду.
 9. [ ] Упорядкувати метадані GitHub: короткий опис репозиторію, topics і точну інформацію про статус/завантаження.
+=======
+Якщо помітили помилку в анімації або знаєте, як покращити `.ltx`, посилання на `.ogf`/`.omf` чи скрипти — відкривайте **Issue** (бажано вказати назву предмета, опис проблеми або фрагмент `xray_*.log` у разі крашу) або надсилайте **Pull Request**.
+
+## (ID) Bahasa Indonesia
+
+Catatan eksperimen, konfigurasi `.ltx`, dan log selama mengembangkan fitur inspeksi item di S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
+
+- **Status saat ini:** Beta / WIP — **sebagian sudah berfungsi.** Tombol inspeksi sudah muncul dan beberapa item sudah bisa dijalankan.
+- **Kendala yang masih ada:** Animasi pada beberapa item masih kacau / belum pas dan sedang dalam tahap perbaikan.
+- **File target utama:** `mod_system_uni_inspect.ltx` (beserta penyesuaian HUD & posisi/orientasi per item).
+- **Catatan cache:** `dltx_use_cache 1` aktif di G.A.M.M.A. — pastikan perubahan config `.ltx` benar-benar terbaca saat tes ulang di game.
+- **Referensi & tools:** `FDDA Enhanced Animations`, `Artifacts Inspection Redone (1.3)`, `Blender 5.2 LTS` (`blender-xray v2.47.0`), `VS Code` (`AziatkaVictor.ltx-support`), `Google Antigravity`, `OMF Editor`, `OGF Editor`.
+
+### Log Progres
+
+| Tanggal | Perubahan | Hasil / Log | Langkah Selanjutnya |
+| :--- | :--- | :--- | :--- |
+| 2026-12-23 | Tes awal `item_visual = dynamics\devices\dev_bred\dev_bred.ogf` pada `[uni_insp_bread_anm_hud]` | Crash di `level fake_start` (`attachable_hud_item::load`) | Ganti sementara ke `.ogf` HUD referensi |
+| 2026-12-23 | Edit lanjutan konfigurasi mod dengan bantuan Google Antigravity | Tombol inspeksi sudah muncul dan sebagian item bisa dijalankan; animasi beberapa item masih kacau | Rapikan animasi serta penyesuaian posisi/orientasi item yang bermasalah |
+
+### Kontribusi
+
+Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`, referensi `.ogf`/`.omf`, atau skrip), silakan buka **Issue** dengan menyertakan nama item, deskripsi masalah, atau potongan log `xray_*.log` jika terjadi crash.
+
+---
+>>>>>>> dd3e60bc8dc9597753315fdfddf2be0938eb969d
