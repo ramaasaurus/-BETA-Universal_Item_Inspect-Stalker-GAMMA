@@ -145,9 +145,33 @@ function release_item()
     )
 end
 
+local MOVE_BIND_NAMES = {
+    "kFWD", "kBACK", "kL_STRAFE", "kR_STRAFE",
+    "kL_LOOKOUT", "kR_LOOKOUT", "kJUMP",
+    "kCROUCH", "kCROUCH_TOGGLE", "kACCEL",
+    "kSPRINT_TOGGLE", "kFREELOOK",
+    "kLEFT", "kRIGHT", "kUP", "kDOWN",
+}
+local MOVE_BINDS = nil
+
+local function is_move_bind(bind)
+    if not bind or not key_bindings then return false end
+    if not MOVE_BINDS then
+        MOVE_BINDS = {}
+        for _, name in ipairs(MOVE_BIND_NAMES) do
+            local val = key_bindings[name]
+            if val then
+                MOVE_BINDS[val] = true
+            end
+        end
+    end
+    return MOVE_BINDS[bind] == true
+end
+
 function on_key_press(dik)
     if not is_inspecting or is_releasing or cur_anim_item == nil then return end
     if not db.actor or db.actor:active_slot() ~= INSPECT_SLOT then return end
+    if dik_to_bind and is_move_bind(dik_to_bind(dik)) then return end
     release_item()
 end
 
