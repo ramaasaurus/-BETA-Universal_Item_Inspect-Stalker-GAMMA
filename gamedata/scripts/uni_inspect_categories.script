@@ -1,0 +1,52 @@
+-- Item taxonomy for the inspect system. Item transforms stay in the shared
+-- live editor; this module only classifies sections for display and tooling.
+local categories = {
+    { id = "drink", label = "st_uni_inspect_category_drink", items = {
+        "vodka", "vodka2", "vodka_quality", "beer", "energy_drink",
+        "water_drink", "mineral_water", "bottle_metal", "tea", "flask", "drink_crow",
+    } },
+    { id = "smoke", label = "st_uni_inspect_category_smoke", items = {
+        "joint", "marijuana", "cigarettes", "cigarettes_lucky", "cigarettes_russian",
+        "cigar", "cigar1", "cigar2", "cigar3", "tobacco", "hand_rolling_tobacco",
+    } },
+    { id = "food", label = "st_uni_inspect_category_food", items = {
+        "bread", "breadold", "kolbasa", "conserva", "tushonka", "protein", "tomato",
+        "sausage", "corn", "beans", "chili", "salmon", "raisins", "chocolate",
+        "chocolate_p", "nuts", "mint", "mre", "ration_ru", "ration_ukr",
+    } },
+    { id = "mutant_food", label = "st_uni_inspect_category_mutant_food", items = {
+        "mutant_part_boar_chop", "mutant_part_chimera_meat", "mutant_part_dog_meat",
+        "mutant_part_flesh_meat", "mutant_part_krovosos_meat", "mutant_part_lurker_meat",
+        "mutant_part_psevdodog_meat", "mutant_part_psysucker_meat",
+        "mutant_part_snork_hand", "mutant_part_tushkano_meat",
+    } },
+    { id = "medical", label = "st_uni_inspect_category_medical", items = {
+        "bandage", "jgut", "medkit", "medkit_army", "medkit_scientic", "survival_kit",
+        "stimpack", "stimpack_army", "stimpack_scientic",
+    } },
+    { id = "drugs", label = "st_uni_inspect_category_drugs", items = {
+        "rebirth", "tetanus", "glucose", "glucose_s", "cocaine", "salicidic_acid",
+        "morphine", "adrenalin", "caffeine", "drug_sleepingpills", "antirad",
+        "drug_booster", "drug_coagulant", "drug_psy_blockade", "drug_antidot",
+        "drug_radioprotector", "drug_anabiotic", "akvatab", "antirad_kalium",
+        "antirad_cystamine", "antibio_sulfad", "antiemetic", "antibio_chlor",
+        "yadylin", "analgetic",
+    } },
+}
+
+local item_category = {}
+for _, category in ipairs(categories) do
+    for _, item in ipairs(category.items) do
+        item_category[item] = category
+    end
+end
+
+function get_category(item)
+    local category = item_category[item]
+    if category then return category.id, category.label end
+    return "other", "st_uni_inspect_category_other"
+end
+
+function get_categories()
+    return categories
+end

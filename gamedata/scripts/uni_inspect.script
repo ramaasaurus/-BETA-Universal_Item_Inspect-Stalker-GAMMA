@@ -7,12 +7,102 @@ local active_slot = nil
 local is_inspecting = false
 local is_releasing = false
 local is_ui_patched = false
+local inspect_light = nil
+local light_flag = false
+local light_brightness = 0
+local current_item_section = nil
 
 local ITEM_PREFIX = "uni_insp_"
 local INSPECT_SLOT = 14
+local function aura_config(key, fallback)
+    if uni_inspect_mcm and uni_inspect_mcm.get_config then
+        local value = uni_inspect_mcm.get_config("aura/" .. key)
+        if value ~= nil then return value end
+    end
+    return fallback
+end
+
+local function aura_off()
+    light_flag = false
+    if inspect_light then
+        inspect_light.enabled = false
+        inspect_light:update()
+        inspect_light = nil
+    end
+end
+
+local function aura_move()
+    if not (inspect_light and light_flag) then return true end
+
+    local red = (aura_config("red", 70) or 70) / 255
+    local green = (aura_config("green", 145) or 145) / 255
+    local blue = (aura_config("blue", 255) or 255) / 255
+    local opacity = aura_config("opacity", 35) or 35
+    light_brightness = opacity
+    inspect_light.color = fcolor():set(red, green, blue, light_brightness)
+    inspect_light.range = 1
+
+    local dir = device().cam_dir
+    local pos = device().cam_pos:add(dir:mul(0.3))
+    pos.y = pos.y - 0.2
+    inspect_light:set_position(pos)
+    inspect_light:set_direction(dir)
+    inspect_light:update()
+    return not light_flag
+end
+
+local function aura_on()
+    aura_off()
+    if not aura_config("enable", true) then return end
+    local opacity = aura_config("opacity", 35) or 35
+    if opacity <= 0 then return end
+
+    inspect_light = script_light()
+    inspect_light.type = 1
+    inspect_light.range = 1
+    inspect_light.lanim = "koster_01_electra"
+    inspect_light.lanim_brightness = 1
+    inspect_light.hud_mode = false
+    inspect_light.shadow = false
+    inspect_light.volumetric = false
+    inspect_light.enabled = true
+    light_brightness = opacity
+    light_flag = true
+    aura_move()
+    CreateTimeEvent("uni_inspect_aura", "move", 0, aura_move)
+end
+
+local function apply_item_transform(section)
+    if not (hud_adjust and uni_inspect_mcm and uni_inspect_mcm.get_item_value) then return end
+
+    local function value(field, fallback)
+        return uni_inspect_mcm.get_item_value(section, field) or fallback
+    end
+
+    hud_adjust.enabled(true)
+    hud_adjust.set_vector(0, 0,
+        value("hands_x", 0), value("hands_y", 0), value("hands_z", 0))
+    hud_adjust.set_vector(0, 12,
+        value("pos_x", 0), value("pos_y", 0), value("pos_z", 0))
+    hud_adjust.set_vector(1, 12,
+        value("rot_x", 0), value("rot_y", 0), value("rot_z", 0))
+end
+
+function apply_inspect_transform(section)
+    apply_item_transform(section)
+end
+
+function on_inspect_mcm_change()
+    if is_inspecting and current_item_section then
+        apply_item_transform(current_item_section)
+    end
+end
 
 local function cleanup_state()
+    aura_off()
+    if hud_adjust then hud_adjust.enabled(false) end
     cur_anim_item = nil
+    current_item_section = nil
     active_slot = nil
     is_inspecting = false
     is_releasing = false
@@ -60,6 +150,7 @@ function inspect(itm)
 
     is_inspecting = true
     cur_anim_item = sec .. "_hud"
+    current_item_section = sec
 
     if zzz_ea_addon_backpack and zzz_ea_addon_backpack.actor_on_item_use then
         zzz_ea_addon_backpack.actor_on_item_use(itm)
@@ -105,6 +196,8 @@ function inspect(itm)
         end,
         function()
             level.enable_input()
+            aura_on()
+            apply_item_transform(sec)
         end
     )
 end
@@ -169,10 +262,29 @@ local function is_move_bind(bind)
 end
 
 function on_key_press(dik)
+    if uni_inspect_tuner and uni_inspect_tuner.is_open and uni_inspect_tuner.is_open() then
+        return
+    end
+    local tuner_key = DIK_keys and DIK_keys.DIK_F6
+    if uni_inspect_mcm and uni_inspect_mcm.get_config then
+        local configured_key = uni_inspect_mcm.get_config("tuner/keybind")
+        if configured_key ~= nil then tuner_key = configured_key end
+    end
+    if can_open_tuner() and tuner_key and tuner_key ~= 0 and dik == tuner_key then
+        if uni_inspect_tuner and uni_inspect_tuner.start and current_item_section then
+            uni_inspect_tuner.start(current_item_section, dik)
+        end
+        return
+    end
     if not is_inspecting or is_releasing or cur_anim_item == nil then return end
     if not db.actor or db.actor:active_slot() ~= INSPECT_SLOT then return end
     if dik_to_bind and is_move_bind(dik_to_bind(dik)) then return end
     release_item()
+end
+
+function can_open_tuner()
+    return is_inspecting and not is_releasing and current_item_section ~= nil
+        and db.actor ~= nil and db.actor:active_slot() == INSPECT_SLOT
 end
 
 function actor_on_first_update()
@@ -190,4 +302,5 @@ end
 function on_game_start()
     RegisterScriptCallback("on_key_press", on_key_press)
     RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+    RegisterScriptCallback("on_option_change", on_inspect_mcm_change)
 end

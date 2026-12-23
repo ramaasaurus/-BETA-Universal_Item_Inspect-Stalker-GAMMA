@@ -2,7 +2,7 @@ Universal Item Inspect - Prototype v0.1 (Drink, Smoke & Food)
 =============================================================
 
 ISI PAKET (42 item aktif; vodka_script dilewati karena item skrip/quest):
-- gamedata/configs/mod_system_uni_inspect.ltx
+- gamedata/configs/mod_system_uni_inspect*.ltx (hook/base, per-category assets, and live editor overrides)
 - gamedata/configs/text/eng/st_uni_inspect.xml
 - gamedata/scripts/uni_inspect.script
 

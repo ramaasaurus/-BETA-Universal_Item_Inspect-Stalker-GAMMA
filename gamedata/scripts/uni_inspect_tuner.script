@@ -1,0 +1,226 @@
+local fields = {
+    { id = "hands_x", label = "st_uni_inspect_tuner_hands_x", min = -1, max = 1, step = 0.001 },
+    { id = "hands_y", label = "st_uni_inspect_tuner_hands_y", min = -1, max = 1, step = 0.001 },
+    { id = "hands_z", label = "st_uni_inspect_tuner_hands_z", min = -1, max = 1, step = 0.001 },
+    { id = "pos_x", label = "st_uni_inspect_tuner_pos_x", min = -1, max = 1, step = 0.01 },
+    { id = "pos_y", label = "st_uni_inspect_tuner_pos_y", min = -1, max = 1, step = 0.01 },
+    { id = "pos_z", label = "st_uni_inspect_tuner_pos_z", min = -1, max = 1, step = 0.01 },
+    { id = "rot_x", label = "st_uni_inspect_tuner_rot_x", min = -180, max = 180, step = 1 },
+    { id = "rot_y", label = "st_uni_inspect_tuner_rot_y", min = -180, max = 180, step = 1 },
+    { id = "rot_z", label = "st_uni_inspect_tuner_rot_z", min = -180, max = 180, step = 1 },
+}
+
+GUI = nil
+local open = false
+local active_item = nil
+local open_trigger_key = nil
+local item_status = "needs_review"
+local pose_status = "needs_fix"
+
+local function config_path(field)
+    return "uni_inspect/item_" .. active_item .. "/" .. field
+end
+
+local function get_value(field)
+    if ui_mcm then
+        local value = ui_mcm.get(config_path(field))
+        if value ~= nil then return value end
+    end
+    if uni_inspect_mcm and uni_inspect_mcm.get_item_value then
+        return uni_inspect_mcm.get_item_value(active_item, field)
+    end
+    return 0
+end
+
+local function set_value(field, value)
+    if uni_inspect_mcm and uni_inspect_mcm.set_item_value then
+        uni_inspect_mcm.set_item_value(active_item, field, value)
+    elseif ui_mcm and ui_mcm.set then
+        ui_mcm.set(config_path(field), value)
+    end
+    if uni_inspect and uni_inspect.apply_inspect_transform then
+        uni_inspect.apply_inspect_transform(active_item)
+    end
+end
+
+function is_open()
+    return open
+end
+
+function start(item_section, trigger_key)
+    if not item_section then return end
+    if uni_inspect and uni_inspect.can_open_tuner and not uni_inspect.can_open_tuner() then return end
+    active_item = item_section
+    open_trigger_key = trigger_key
+    exec_console_cmd("main_menu off")
+    hide_hud_inventory()
+
+    if not GUI then
+        GUI = InspectPositionTuner()
+    end
+    GUI:Reset()
+    GUI:ShowDialog(true)
+    open = true
+    Register_UI("InspectPositionTuner", "ui_uni_inspect_tuner")
+end
+
+class "InspectPositionTuner" (CUIScriptWnd)
+
+function InspectPositionTuner:__init() super()
+    self:SetWndRect(Frect():set(0, 0, 1024, 768))
+    self:SetAutoDelete(true)
+    self:AllowWorkInPause(true)
+    self:AllowMovement(true)
+    self:AllowCursor(true)
+    self.xml = CScriptXmlInit()
+    self.xml:ParseFile("ui_uni_inspect_tuner")
+    self.dialog = self.xml:InitStatic("inspect_tuner", self)
+    self.xml:InitFrame("inspect_tuner:frame", self.dialog)
+    self.title = self.xml:InitTextWnd("inspect_tuner:title", self.dialog)
+    self.section = self.xml:InitTextWnd("inspect_tuner:section", self.dialog)
+    self.footer = self.xml:InitTextWnd("inspect_tuner:footer", self.dialog)
+    self.tab_live = self.xml:Init3tButton("inspect_tuner:tab_live", self.dialog)
+    self.tab_checklist = self.xml:Init3tButton("inspect_tuner:tab_checklist", self.dialog)
+    self.live_page = self.xml:InitStatic("inspect_tuner:live_page", self.dialog)
+    self.checklist_page = self.xml:InitStatic("inspect_tuner:checklist_page", self.dialog)
+    self.scroll = self.xml:InitScrollView("inspect_tuner:live_page:scroll", self.live_page)
+    self.scroll:Clear()
+
+    self.item_ok = self.xml:InitCheck("inspect_tuner:checklist_page:item_ok", self.checklist_page)
+    self.pose_ok = self.xml:InitCheck("inspect_tuner:checklist_page:pose_ok", self.checklist_page)
+    self.item_check_label = self.xml:InitTextWnd("inspect_tuner:checklist_page:item_label", self.checklist_page)
+    self.pose_check_label = self.xml:InitTextWnd("inspect_tuner:checklist_page:pose_label", self.checklist_page)
+    self.checklist_help = self.xml:InitTextWnd("inspect_tuner:checklist_page:help", self.checklist_page)
+    self:Register(self.tab_live, "tab_live")
+    self:Register(self.tab_checklist, "tab_checklist")
+    self:Register(self.item_ok, "item_ok")
+    self:Register(self.pose_ok, "pose_ok")
+    self:AddCallback("tab_live", ui_events.BUTTON_CLICKED, self.OnTabLive, self)
+    self:AddCallback("tab_checklist", ui_events.BUTTON_CLICKED, self.OnTabChecklist, self)
+    self:AddCallback("item_ok", ui_events.BUTTON_CLICKED, self.OnItemCheck, self)
+    self:AddCallback("pose_ok", ui_events.BUTTON_CLICKED, self.OnPoseCheck, self)
+    self.item_check_label:SetText(game.translate_string("st_uni_inspect_check_item_ok"))
+    self.pose_check_label:SetText(game.translate_string("st_uni_inspect_check_pose_ok"))
+    self.checklist_help:SetText(game.translate_string("st_uni_inspect_check_help"))
+    self.tab_live:TextControl():SetText(game.translate_string("st_uni_inspect_tab_live"))
+    self.tab_checklist:TextControl():SetText(game.translate_string("st_uni_inspect_tab_checklist"))
+
+    self.track = {}
+    self.number = {}
+    for i, field in ipairs(fields) do
+        local row = self.xml:InitStatic("inspect_tuner:row", nil)
+        row:SetWndSize(vector2():set(390, 34))
+        local label = self.xml:InitStatic("inspect_tuner:label", row)
+        label:TextControl():SetText(game.translate_string(field.label))
+
+        self.track[i] = self.xml:InitTrackBar("inspect_tuner:track", row)
+        self.track[i]:SetOptFBounds(field.min, field.max)
+        self.track[i]:SetStep(field.step)
+
+        self.number[i] = self.xml:InitTextWnd("inspect_tuner:number", row)
+        self.xml:InitStatic("inspect_tuner:line", row)
+        self.scroll:AddWindow(row, true)
+        row:SetAutoDelete(true)
+    end
+end
+
+function InspectPositionTuner:Reset()
+    local display = active_item or ""
+    if uni_inspect_categories and uni_inspect_categories.get_category then
+        local _, label = uni_inspect_categories.get_category(active_item)
+        display = game.translate_string(label) .. " | " .. display
+    end
+    self.section:SetText(display)
+    if uni_inspect_mcm and uni_inspect_mcm.get_item_review then
+        item_status, pose_status = uni_inspect_mcm.get_item_review(active_item)
+    else
+        item_status, pose_status = "needs_review", "needs_fix"
+    end
+    self.item_ok:SetCheck(item_status == "ok")
+    self.pose_ok:SetCheck(pose_status == "correct")
+    self:SetPage("live")
+    for i, field in ipairs(fields) do
+        local value = tonumber(get_value(field.id)) or 0
+        self.track[i]:SetFValue(value)
+        self.number[i]:SetText(string.format("%.3f", value))
+        self.last_value = self.last_value or {}
+        self.last_value[i] = value
+    end
+end
+
+function InspectPositionTuner:SetPage(page)
+    self.page = page
+    self.live_page:Show(page == "live")
+    self.checklist_page:Show(page == "checklist")
+end
+
+function InspectPositionTuner:OnTabLive()
+    self:SetPage("live")
+end
+
+function InspectPositionTuner:OnTabChecklist()
+    self:SetPage("checklist")
+end
+
+function InspectPositionTuner:OnItemCheck()
+    item_status = self.item_ok:GetCheck() and "ok" or "needs_review"
+    if uni_inspect_mcm and uni_inspect_mcm.set_item_review then
+        uni_inspect_mcm.set_item_review(active_item, item_status, pose_status)
+    end
+end
+
+function InspectPositionTuner:OnPoseCheck()
+    pose_status = self.pose_ok:GetCheck() and "correct" or "needs_fix"
+    if uni_inspect_mcm and uni_inspect_mcm.set_item_review then
+        uni_inspect_mcm.set_item_review(active_item, item_status, pose_status)
+    end
+end
+
+function InspectPositionTuner:Update()
+    CUIScriptWnd.Update(self)
+    for i, control in ipairs(self.track) do
+        if control:IsCursorOverWindow() then
+            local value = round_idp(control:GetFValue(), 3)
+            if value ~= self.last_value[i] then
+                self.last_value[i] = value
+                self.number[i]:SetText(string.format("%.3f", value))
+                set_value(fields[i].id, value)
+            end
+        end
+    end
+end
+
+function InspectPositionTuner:OnKeyboard(dik, keyboard_action)
+    local result = CUIScriptWnd.OnKeyboard(self, dik, keyboard_action)
+    if keyboard_action == ui_events.WINDOW_KEY_RELEASED and dik == open_trigger_key then
+        open_trigger_key = nil
+        return result
+    end
+    if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+        local close_key = uni_inspect_mcm and uni_inspect_mcm.get_config
+            and uni_inspect_mcm.get_config("tuner/keybind")
+        local is_confirm = dik == DIK_keys.DIK_RETURN
+            or (DIK_keys.DIK_NUMPADENTER and dik == DIK_keys.DIK_NUMPADENTER)
+        local is_reopen_key = open_trigger_key ~= nil and dik == open_trigger_key
+        if not is_reopen_key and (dik == DIK_keys.DIK_ESCAPE or is_confirm
+            or (close_key and close_key ~= 0 and dik == close_key)) then
+            self:Close()
+            return true
+        end
+    end
+    return result
+end
+
+function InspectPositionTuner:Close()
+    if not open then return end
+    if uni_inspect_mcm and uni_inspect_mcm.save_item_hands_position then
+        local ok, saved = pcall(uni_inspect_mcm.save_item_hands_position, active_item)
+        if not ok or not saved then
+            printf("! [uni_inspect] Failed to save live hand position: %s", tostring(saved))
+        end
+    end
+    self:HideDialog()
+    self:Show(false)
+    open = false
+    Unregister_UI("InspectPositionTuner")
+end

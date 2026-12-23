@@ -1,8 +1,9 @@
-;; Universal Item Inspect - Prototype v0.2 (Drink, Smoke & Food)
+;; Universal Item Inspect - category-based item hooks and shared HUD base.
+;; Per-category item HUD/asset mappings live in mod_system_uni_inspect_<category>.ltx.
+;; Live editor overrides are written to mod_system_uni_inspect_live.ltx.
 ;; Uses DLTX (![section]) + borrowed af_hand_inspect_* animations from Artifacts Inspection Redone.
 ;; Requires: Modded Exes (DLTX) and Artifacts Inspection Redone / Leer's Artifact Inspect.
 ;; Note: vodka_script is intentionally skipped (quest/script item, inv_weight = 0).
-;; Change v0.2: Added .ogf extension to all 41 item_visual entries.
 
 ;;==========================================================
 ;; 1) RIGHT-CLICK CONTEXT MENU HOOKS (use2_functor)
@@ -179,6 +180,56 @@ use2_action_functor					= uni_inspect.inspect
 use2_functor						= uni_inspect.st_inspect
 use2_action_functor					= uni_inspect.inspect
 
+![mutant_part_boar_chop]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_chimera_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_dog_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_flesh_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_krovosos_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_lurker_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_psevdodog_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_psysucker_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_snork_hand]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+![mutant_part_tushkano_meat]
+use2_functor						= uni_inspect.st_inspect
+use2_action_functor					= uni_inspect.inspect
+
+
+
+
+
+
+
+
+
+
+
 ;; --- MEDIC ---
 ![bandage]
 use2_functor						= uni_inspect.st_inspect
@@ -337,591 +388,19 @@ item_position						= 0.01, 0.01, 0
 item_orientation					= 0, 0, 0
 hands_orientation					= 0, 20, 0
 hands_orientation_16x9				= 0, 20, 0
-hands_position						= -0.01, -0.14, 0.01
-hands_position_16x9					= -0.01, -0.14, 0.01
+hands_position						= 0.04, -0.14, 0.01
+hands_position_16x9					= 0.04, -0.14, 0.01
 base_hud_offset_pos					= 0, 0, 0.1
 base_hud_offset_pos_16x9			= 0, 0, 0.1
 item_visual							= dynamics\artefacts\af_misery_bread_inspect
 ;; Note: 'idle' item motion removed on anm_show to reduce motion-not-found crashes on world .ogf models.
 anm_show							= af_hand_inspect_draw
 anm_hide							= af_hand_inspect_hide
-anm_idle							= af_hand_inspect_idle, idle, 0.01
-anm_bore							= af_hand_inspect_idle, idle, 0.01
-anm_idle_aim						= af_hand_inspect_idle, idle, 0.01
-anm_idle_moving						= af_hand_inspect_idle, idle, 0.01
-anm_idle_sprint						= af_hand_inspect_idle, idle, 0.01
+anm_idle							= af_hand_inspect_idle
+anm_bore							= af_hand_inspect_idle
+anm_idle_aim						= af_hand_inspect_idle
+anm_idle_moving					= af_hand_inspect_idle
+anm_idle_sprint					= af_hand_inspect_idle
 
 ;;==========================================================
-;; 3) PER-ITEM DUMMY HUD SECTIONS
-;;    Tweak item_position / item_orientation per item after testing in-game!
-;;==========================================================
-
-;; --- DRINK ---
-[uni_insp_vodka_hud]:uni_insp_base_item
-hud									= uni_insp_vodka_anm_hud
-
-[uni_insp_vodka_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\vodki\wpn_vodka_cmuphob_hud.ogf
-
-[uni_insp_vodka2_hud]:uni_insp_base_item
-hud									= uni_insp_vodka2_anm_hud
-
-[uni_insp_vodka2_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\vodki\wpn_vodka_hemupob_hud.ogf
-
-[uni_insp_vodka_quality_hud]:uni_insp_base_item
-hud									= uni_insp_vodka_quality_anm_hud
-
-[uni_insp_vodka_quality_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\drinks\wpn_flask2_eat.ogf
-
-[uni_insp_beer_hud]:uni_insp_base_item
-hud									= uni_insp_beer_anm_hud
-
-[uni_insp_beer_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\butilki_steklo\wpn_butilka_steklo_slavutich_hud.ogf
-
-[uni_insp_energy_drink_hud]:uni_insp_base_item
-hud									= uni_insp_energy_drink_anm_hud
-
-[uni_insp_energy_drink_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\banki\wpn_banka_nonstop_hud.ogf
-
-[uni_insp_water_drink_hud]:uni_insp_base_item
-hud									= uni_insp_water_drink_anm_hud
-
-[uni_insp_water_drink_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\banki\wpn_banka_2_artezian_hud.ogf
-
-[uni_insp_mineral_water_hud]:uni_insp_base_item
-hud									= uni_insp_mineral_water_anm_hud
-
-[uni_insp_mineral_water_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\drinks\wpn_voda_hud.ogf
-
-[uni_insp_bottle_metal_hud]:uni_insp_base_item
-hud									= uni_insp_bottle_metal_anm_hud
-
-[uni_insp_bottle_metal_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\drinks\wpn_water_flask_eat.ogf
-
-[uni_insp_tea_hud]:uni_insp_base_item
-hud									= uni_insp_tea_anm_hud
-
-[uni_insp_tea_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\drinks\wpn_beard_hud.ogf
-
-[uni_insp_flask_hud]:uni_insp_base_item
-hud									= uni_insp_flask_anm_hud
-
-[uni_insp_flask_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\drinks\wpn_flask_eat.ogf
-
-[uni_insp_drink_crow_hud]:uni_insp_base_item
-hud									= uni_insp_drink_crow_anm_hud
-
-[uni_insp_drink_crow_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\drinks\wpn_flask_eat.ogf
-
-;; --- SMOKE ---
-[uni_insp_joint_hud]:uni_insp_base_item
-hud									= uni_insp_joint_anm_hud
-
-[uni_insp_joint_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\drink\drink_joint.ogf
-
-[uni_insp_marijuana_hud]:uni_insp_base_item
-hud									= uni_insp_marijuana_anm_hud
-
-[uni_insp_marijuana_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\equipments\trade\sack.ogf
-
-[uni_insp_cigarettes_hud]:uni_insp_base_item
-hud									= uni_insp_cigarettes_anm_hud
-
-[uni_insp_cigarettes_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\drink\drink_cigar0.ogf
-
-[uni_insp_cigarettes_lucky_hud]:uni_insp_base_item
-hud									= uni_insp_cigarettes_lucky_anm_hud
-
-[uni_insp_cigarettes_lucky_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\devices\dev_cigarettes_lucky\dev_cigarettes_lucky.ogf
-
-[uni_insp_cigarettes_russian_hud]:uni_insp_base_item
-hud									= uni_insp_cigarettes_russian_anm_hud
-
-[uni_insp_cigarettes_russian_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\devices\dev_cigarettes_russian\dev_cigarettes_russian.ogf
-
-[uni_insp_cigar_hud]:uni_insp_base_item
-hud									= uni_insp_cigar_anm_hud
-
-[uni_insp_cigar_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\devices\dev_cigar\dev_cigar.ogf
-
-[uni_insp_cigar1_hud]:uni_insp_base_item
-hud									= uni_insp_cigar1_anm_hud
-
-[uni_insp_cigar1_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\drink\drink_cigar1.ogf
-
-[uni_insp_cigar2_hud]:uni_insp_base_item
-hud									= uni_insp_cigar2_anm_hud
-
-[uni_insp_cigar2_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\drink\drink_cigar2.ogf
-
-[uni_insp_cigar3_hud]:uni_insp_base_item
-hud									= uni_insp_cigar3_anm_hud
-
-[uni_insp_cigar3_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\drink\drink_cigar3.ogf
-
-[uni_insp_tobacco_hud]:uni_insp_base_item
-hud									= uni_insp_tobacco_anm_hud
-
-[uni_insp_tobacco_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\equipments\trade\tobacco.ogf
-
-[uni_insp_hand_rolling_tobacco_hud]:uni_insp_base_item
-hud									= uni_insp_hand_rolling_tobacco_anm_hud
-
-[uni_insp_hand_rolling_tobacco_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-;item_visual							= dynamics\devices\dev_hand_rolling_tobacco\dev_hand_rolling_tobacco.ogf
-
-;; --- FOOD ---
-[uni_insp_bread_hud]:uni_insp_base_item
-hud									= uni_insp_bread_anm_hud
-
-[uni_insp_bread_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\food\wpn_eat_hleb.ogf
-
-[uni_insp_breadold_hud]:uni_insp_base_item
-hud									= uni_insp_breadold_anm_hud
-
-[uni_insp_breadold_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\food\wpn_eat_hleb_old.ogf
-
-[uni_insp_kolbasa_hud]:uni_insp_base_item
-hud									= uni_insp_kolbasa_anm_hud
-
-[uni_insp_kolbasa_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\food\wpn_eat_kolbasa.ogf
-
-[uni_insp_conserva_hud]:uni_insp_base_item
-hud									= uni_insp_conserva_anm_hud
-
-[uni_insp_conserva_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_tuna.ogf
-
-[uni_insp_tushonka_hud]:uni_insp_base_item
-hud									= uni_insp_tushonka_anm_hud
-
-[uni_insp_tushonka_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_tushonka.ogf
-
-[uni_insp_protein_hud]:uni_insp_base_item
-hud									= uni_insp_protein_anm_hud
-
-[uni_insp_protein_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\mfs\mfs_candybar_hud.ogf
-
-[uni_insp_tomato_hud]:uni_insp_base_item
-hud									= uni_insp_tomato_anm_hud
-
-[uni_insp_tomato_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_tomatoes.ogf
-
-[uni_insp_sausage_hud]:uni_insp_base_item
-hud									= uni_insp_sausage_anm_hud
-
-[uni_insp_sausage_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\food\wpn_eat_kolbasa.ogf
-
-[uni_insp_corn_hud]:uni_insp_base_item
-hud									= uni_insp_corn_anm_hud
-
-[uni_insp_corn_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_corn.ogf
-
-[uni_insp_beans_hud]:uni_insp_base_item
-hud									= uni_insp_beans_anm_hud
-
-[uni_insp_beans_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_beanz.ogf
-
-[uni_insp_chili_hud]:uni_insp_base_item
-hud									= uni_insp_chili_anm_hud
-
-[uni_insp_chili_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_chilibeans.ogf
-
-[uni_insp_salmon_hud]:uni_insp_base_item
-hud									= uni_insp_salmon_anm_hud
-
-[uni_insp_salmon_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_can_tuna.ogf
-
-[uni_insp_raisins_hud]:uni_insp_base_item
-hud									= uni_insp_raisins_anm_hud
-
-[uni_insp_raisins_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\psut\wpn_eat_raisins.ogf
-
-[uni_insp_chocolate_hud]:uni_insp_base_item
-hud									= uni_insp_chocolate_anm_hud
-
-[uni_insp_chocolate_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\mfs\mfs_chocolate_hud.ogf
-
-[uni_insp_chocolate_p_hud]:uni_insp_chocolate_hud
-
-[uni_insp_nuts_hud]:uni_insp_base_item
-hud									= uni_insp_nuts_anm_hud
-
-[uni_insp_nuts_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\psut\wpn_eat_nuts.ogf
-
-[uni_insp_mint_hud]:uni_insp_base_item
-hud									= uni_insp_mint_anm_hud
-
-[uni_insp_mint_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\psut\wpn_tablet_mint_hud.ogf
-
-[uni_insp_mre_hud]:uni_insp_base_item
-hud									= uni_insp_mre_anm_hud
-
-[uni_insp_mre_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\conservi\wpn_eat_mre_chease.ogf
-
-[uni_insp_ration_ru_hud]:uni_insp_base_item
-hud									= uni_insp_ration_ru_anm_hud
-
-[uni_insp_ration_ru_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\conservi\wpn_eat_mre_chease.ogf
-
-[uni_insp_ration_ukr_hud]:uni_insp_base_item
-hud									= uni_insp_ration_ukr_anm_hud
-
-[uni_insp_ration_ukr_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\conservi\wpn_eat_mre_chease.ogf
-
-;; --- MEDIC ---
-[uni_insp_bandage_hud]:uni_insp_base_item
-hud									= uni_insp_bandage_anm_hud
-
-[uni_insp_bandage_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\bints\wpn_bint_basic_hud.ogf
-
-[uni_insp_jgut_hud]:uni_insp_base_item
-hud									= uni_insp_jgut_anm_hud
-
-[uni_insp_jgut_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\bints\wpn_bint_arm_hud.ogf
-
-[uni_insp_medkit_hud]:uni_insp_base_item
-hud									= uni_insp_medkit_anm_hud
-
-[uni_insp_medkit_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\aptechki\wpn_aptechka_basic_hud.ogf
-
-[uni_insp_medkit_army_hud]:uni_insp_base_item
-hud									= uni_insp_medkit_army_anm_hud
-
-[uni_insp_medkit_army_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\aptechki\wpn_aptechka_army_hud.ogf
-
-[uni_insp_medkit_scientic_hud]:uni_insp_base_item
-hud									= uni_insp_medkit_scientic_anm_hud
-
-[uni_insp_medkit_scientic_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\aptechki\wpn_aptechka_scientific_hud.ogf
-
-[uni_insp_survival_kit_hud]:uni_insp_base_item
-hud									= uni_insp_survival_kit_anm_hud
-
-[uni_insp_survival_kit_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\aptechki\wpn_aptechka_elite_hud.ogf
-
-[uni_insp_stimpack_hud]:uni_insp_base_item
-hud									= uni_insp_stimpack_anm_hud
-
-[uni_insp_stimpack_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\wpn_injector_big_antirad_hud.ogf
-
-[uni_insp_stimpack_army_hud]:uni_insp_base_item
-hud									= uni_insp_stimpack_army_anm_hud
-
-[uni_insp_stimpack_army_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\wpn_injector_big_stimpack_army_hud.ogf
-
-[uni_insp_stimpack_scientic_hud]:uni_insp_base_item
-hud									= uni_insp_stimpack_scientic_anm_hud
-
-[uni_insp_stimpack_scientic_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\wpn_injector_big_stimpack_scientic_hud.ogf
-
-[uni_insp_rebirth_hud]:uni_insp_base_item
-hud									= uni_insp_rebirth_anm_hud
-
-[uni_insp_rebirth_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\syringer_guns.ogf
-
-[uni_insp_tetanus_hud]:uni_insp_base_item
-hud									= uni_insp_tetanus_anm_hud
-
-[uni_insp_tetanus_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\wpn_syringe_hud.ogf
-
-[uni_insp_glucose_hud]:uni_insp_base_item
-hud									= uni_insp_glucose_anm_hud
-
-[uni_insp_glucose_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\syringe_def.ogf
-
-[uni_insp_glucose_s_hud]:uni_insp_glucose_hud
-
-[uni_insp_cocaine_hud]:uni_insp_base_item
-hud									= uni_insp_cocaine_anm_hud
-
-[uni_insp_cocaine_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\cocaine\wpn_cocaine_knife_hud.ogf
-
-[uni_insp_salicidic_acid_hud]:uni_insp_rebirth_hud
-
-[uni_insp_morphine_hud]:uni_insp_base_item
-hud									= uni_insp_morphine_anm_hud
-
-[uni_insp_morphine_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\wpn_syringe_hud.ogf
-
-[uni_insp_adrenalin_hud]:uni_insp_morphine_hud
-
-[uni_insp_caffeine_hud]:uni_insp_base_item
-hud									= uni_insp_caffeine_anm_hud
-
-[uni_insp_caffeine_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_caffeine_hud.ogf
-
-[uni_insp_drug_sleepingpills_hud]:uni_insp_base_item
-hud									= uni_insp_drug_sleepingpills_anm_hud
-
-[uni_insp_drug_sleepingpills_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_sleepingpills_hud.ogf
-
-[uni_insp_antirad_hud]:uni_insp_base_item
-hud									= uni_insp_antirad_anm_hud
-
-[uni_insp_antirad_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\injectors\wpn_injector_big_antirad_hud.ogf
-
-[uni_insp_drug_booster_hud]:uni_insp_base_item
-hud									= uni_insp_drug_booster_anm_hud
-
-[uni_insp_drug_booster_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\drinks\wpn_drug_booster_hud.ogf
-
-[uni_insp_drug_coagulant_hud]:uni_insp_base_item
-hud									= uni_insp_drug_coagulant_anm_hud
-
-[uni_insp_drug_coagulant_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_1_0_drug_coagulant_hud.ogf
-
-[uni_insp_drug_psy_blockade_hud]:uni_insp_base_item
-hud									= uni_insp_drug_psy_blockade_anm_hud
-
-[uni_insp_drug_psy_blockade_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_psy_blocade_hud.ogf
-
-[uni_insp_drug_antidot_hud]:uni_insp_base_item
-hud									= uni_insp_drug_antidot_anm_hud
-
-[uni_insp_drug_antidot_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_2_0_drug_antidot_hud.ogf
-
-[uni_insp_drug_radioprotector_hud]:uni_insp_base_item
-hud									= uni_insp_drug_radioprotector_anm_hud
-
-[uni_insp_drug_radioprotector_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_3_0_drug_radioprotector_hud.ogf
-
-[uni_insp_drug_anabiotic_hud]:uni_insp_base_item
-hud									= uni_insp_drug_anabiotic_anm_hud
-
-[uni_insp_drug_anabiotic_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\drugs\anabiotic_hud.ogf
-
-[uni_insp_akvatab_hud]:uni_insp_base_item
-hud									= uni_insp_akvatab_anm_hud
-
-[uni_insp_akvatab_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_tablet_akvatab_hud.ogf
-
-[uni_insp_antirad_kalium_hud]:uni_insp_base_item
-hud									= uni_insp_antirad_kalium_anm_hud
-
-[uni_insp_antirad_kalium_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_antirad_kalium_hud.ogf
-
-[uni_insp_antirad_cystamine_hud]:uni_insp_antirad_hud
-
-[uni_insp_antibio_sulfad_hud]:uni_insp_base_item
-hud									= uni_insp_antibio_sulfad_anm_hud
-
-[uni_insp_antibio_sulfad_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_antibio_sulfad_hud.ogf
-
-[uni_insp_antiemetic_hud]:uni_insp_base_item
-hud									= uni_insp_antiemetic_anm_hud
-
-[uni_insp_antiemetic_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\tabletki\wpn_tabletki_antiemetic_hud.ogf
-
-[uni_insp_antibio_chlor_hud]:uni_insp_medkit_army_hud
-
-[uni_insp_yadylin_hud]:uni_insp_base_item
-hud									= uni_insp_yadylin_anm_hud
-
-[uni_insp_yadylin_anm_hud]:uni_insp_base_hud
-item_position						= 0.01, 0.01, 0
-item_orientation					= 0, 0, 0
-item_visual							= dynamics\weapons\wpn_eat\psut\wpn_tablet_yadulin_hud.ogf
-
-[uni_insp_analgetic_hud]:uni_insp_morphine_hud
+;; Per-category HUD and asset sections are in mod_system_uni_inspect_<category>.ltx.

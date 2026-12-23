@@ -1,0 +1,53 @@
+<w>
+	<inspect_tuner x="10" y="150" width="440" height="470" stretch="1">
+		<frame x="0" y="0" width="440" height="470" stretch="1">
+			<texture r="0" g="0" b="0" a="190">ui_icons_PDA_tooltips</texture>
+		</frame>
+		<title x="12" y="8" width="386" height="28" stretch="1">
+			<text r="250" g="250" b="250" font="letterica18" align="c" vert_align="c">st_uni_inspect_tuner_title</text>
+		</title>
+		<section x="12" y="37" width="416" height="24" stretch="1">
+			<text complex_mode="1" r="250" g="150" b="100" font="letterica16" align="c" vert_align="c"/>
+		</section>
+		<tab_live x="20" y="68" width="190" height="30" stretch="1">
+			<texture>ui_button_inv</texture>
+		</tab_live>
+		<tab_checklist x="220" y="68" width="200" height="30" stretch="1">
+			<texture>ui_button_inv</texture>
+		</tab_checklist>
+		<live_page x="10" y="105" width="420" height="285" stretch="1">
+			<scroll x="0" y="8" width="400" height="270" right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" vert_interval="2" always_show_scroll="0"/>
+		</live_page>
+		<checklist_page x="10" y="105" width="420" height="285" stretch="1">
+			<item_ok x="18" y="22" width="35" height="30" stretch="1">
+				<texture>ui_inGame2_checkbox</texture>
+			</item_ok>
+			<item_label x="62" y="22" width="340" height="30" stretch="1">
+				<text complex_mode="1" r="220" g="220" b="220" font="letterica16" align="l" vert_align="c"/>
+			</item_label>
+			<pose_ok x="18" y="66" width="35" height="30" stretch="1">
+				<texture>ui_inGame2_checkbox</texture>
+			</pose_ok>
+			<pose_label x="62" y="66" width="340" height="30" stretch="1">
+				<text complex_mode="1" r="220" g="220" b="220" font="letterica16" align="l" vert_align="c"/>
+			</pose_label>
+			<help x="18" y="115" width="380" height="70" stretch="1">
+				<text complex_mode="1" r="180" g="210" b="230" font="letterica16" align="l" vert_align="t"/>
+			</help>
+		</checklist_page>
+		<row x="0" y="0" width="390" height="34" stretch="1"/>
+		<label x="0" y="0" width="92" height="28" stretch="1">
+			<text complex_mode="1" r="220" g="220" b="220" font="letterica16" align="l" vert_align="c"/>
+		</label>
+		<track x="98" y="5" width="240" height="18" stretch="1" step="0.01"/>
+		<number x="344" y="0" width="42" height="28" stretch="1">
+			<text complex_mode="1" r="120" g="220" b="255" font="letterica16" align="r" vert_align="c"/>
+		</number>
+		<line x="0" y="31" width="390" height="2" stretch="1">
+			<texture>ui_itm_line</texture>
+		</line>
+		<footer x="10" y="400" width="420" height="56" stretch="1">
+			<text r="180" g="220" b="255" font="letterica16" align="c" vert_align="c">st_uni_inspect_tuner_close_help</text>
+		</footer>
+	</inspect_tuner>
+</w>
