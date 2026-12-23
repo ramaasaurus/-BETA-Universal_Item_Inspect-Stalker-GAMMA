@@ -1,0 +1,21 @@
+# Aset game S.T.A.L.K.E.R. & file berat (jangan di-upload ke GitHub)
+*.ogf
+*.omf
+*.dds
+*.db
+*.thm
+*.log
+
+# File backup / sementara / proyek 3D
+*.bak
+*.tmp
+*.blend
+*.blend1
+
+# File sistem Windows & pengaturan editor lokal
+Thumbs.db
+Desktop.ini
+.vscode/
+
+# Hapus tanda # di bawah kalau GEMINI.md mau disimpan lokal saja (tidak ikut ke GitHub)
+# GEMINI.md
