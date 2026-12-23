@@ -1,0 +1,169 @@
+-- Universal Item Inspect - Prototype v0.1
+-- Based on the dummy wpn_binoc slot-14 pattern, rewritten with local state,
+-- no artifact script_light, nil-slot fix, and isolation from af_inspect.script.
+
+local cur_anim_item = nil
+local active_slot = nil
+local is_inspecting = false
+local is_releasing = false
+local is_ui_patched = false
+
+local ITEM_PREFIX = "uni_insp_"
+local INSPECT_SLOT = 14
+
+local function cleanup_state()
+    cur_anim_item = nil
+    active_slot = nil
+    is_inspecting = false
+    is_releasing = false
+    level.enable_input()
+end
+
+local function patch_ui_popup()
+    if is_ui_patched then return end
+
+    if ui_popup_messages and ui_popup_messages.GUI and ui_popup_messages.GUI.AddMessage then
+        local originalPopup = ui_popup_messages.GUI.AddMessage
+
+        ui_popup_messages.GUI.AddMessage = function(self, msg, icon)
+            if is_inspecting or cur_anim_item ~= nil then
+                return
+            end
+            return originalPopup(self, msg, icon)
+        end
+
+        is_ui_patched = true
+    end
+end
+
+function st_inspect(itm)
+    if not itm then return end
+    local hud_sec = ITEM_PREFIX .. itm:section() .. "_hud"
+    if not system_ini():section_exist(hud_sec) then
+        return
+    end
+    return game.translate_string("st_uni_inspect")
+end
+
+function inspect(itm)
+    if not itm or not db.actor then return end
+    if is_inspecting or is_releasing then return end
+    if af_inspect and af_inspect.is_inspecting then return end
+
+    local sec = itm:section()
+    local hud_sec = ITEM_PREFIX .. sec .. "_hud"
+
+    if not system_ini():section_exist(hud_sec) then
+        get_hud():HideActorMenu()
+        return
+    end
+
+    is_inspecting = true
+    cur_anim_item = sec .. "_hud"
+
+    if zzz_ea_addon_backpack and zzz_ea_addon_backpack.actor_on_item_use then
+        zzz_ea_addon_backpack.actor_on_item_use(itm)
+    end
+
+    -- Patch for FDDA Backpack Animations
+    if zzz_ea_addon_backpack and zzz_ea_addon_backpack.anim_enabled then
+        zzz_ea_addon_backpack.det_active = nil
+        active_slot = zzz_ea_addon_backpack.active_slot or 0
+    else
+        active_slot = db.actor:active_slot() or 0
+    end
+
+    -- Patch for FDDA Redone
+    if lam2 and lam2.cur_slot then
+        active_slot = lam2.cur_slot
+        lam2.det_active = nil
+    end
+
+    patch_ui_popup()
+
+    get_hud():HideActorMenu()
+    level.disable_input()
+
+    give_object_to_actor(hud_sec)
+
+    level.add_call(
+        function()
+            return (not db.actor) or (db.actor:object(hud_sec) ~= nil)
+        end,
+        function()
+            if not db.actor then
+                cleanup_state()
+                return
+            end
+            db.actor:activate_slot(INSPECT_SLOT)
+        end
+    )
+
+    level.add_call(
+        function()
+            return (not db.actor) or (db.actor:active_slot() == INSPECT_SLOT)
+        end,
+        function()
+            level.enable_input()
+        end
+    )
+end
+
+function release_item()
+    if is_releasing or not db.actor then return end
+
+    local item = db.actor:item_in_slot(INSPECT_SLOT)
+    if not item or string.find(item:section(), "^" .. ITEM_PREFIX) ~= 1 then
+        cleanup_state()
+        return
+    end
+
+    is_releasing = true
+    local target_slot = active_slot or 0
+
+    level.disable_input()
+    db.actor:activate_slot(target_slot)
+
+    level.add_call(
+        function()
+            return (not db.actor) or (db.actor:active_slot() == target_slot)
+        end,
+        function()
+            if item then
+                local se_obj = alife():object(item:id())
+                if se_obj then
+                    alife():release(se_obj, true)
+                end
+            end
+
+            if lam2 and lam2.cur_slot then
+                lam2.cur_slot = nil
+            end
+
+            cleanup_state()
+        end
+    )
+end
+
+function on_key_press(dik)
+    if not is_inspecting or is_releasing or cur_anim_item == nil then return end
+    if not db.actor or db.actor:active_slot() ~= INSPECT_SLOT then return end
+    release_item()
+end
+
+function actor_on_first_update()
+    if not db.actor then return end
+
+    local item = db.actor:item_in_slot(INSPECT_SLOT)
+    if item and string.find(item:section(), "^" .. ITEM_PREFIX) == 1 then
+        local se_obj = alife():object(item:id())
+        if se_obj then
+            alife():release(se_obj, true)
+        end
+    end
+end
+
+function on_game_start()
+    RegisterScriptCallback("on_key_press", on_key_press)
+    RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+end
