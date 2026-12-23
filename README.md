@@ -1,36 +1,12 @@
 # [Beta]-Universal-Item-Inspect-Stalker-Anomaly
 
 **S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. — Modding Notes & Progress (WIP)**
-
-> **AI Disclaimer (ID):** Catatan, draf, konfigurasi, dan perubahan kode di repositori ini sepenuhnya dibuat dengan bantuan AI (termasuk Google Antigravity) karena pembuatnya tidak bisa ngoding. Jika ada yang ingin membantu, mengoreksi, atau berkontribusi lewat *Issue* atau *Pull Request*, silakan saja.
 >
 > **AI Disclaimer (EN):** All notes, drafts, configs, and code changes in this repository are 100% AI-generated / AI-assisted (including Google Antigravity) because the author does not know how to code. If you would like to help, fix things, or contribute via an Issue or Pull Request, feel free to do so.
 >
 > **AI Disclaimer (UK):** Усі нотатки, чернетки, конфіги та зміни коду в цьому репозиторії повністю створено за допомогою ШІ (зокрема Google Antigravity), оскільки автор не вміє програмувати. Якщо хочете допомогти, виправити щось або зробити внесок через Issue чи Pull Request — ласкаво просимо.
-
----
-
-## (ID) Bahasa Indonesia
-
-Catatan eksperimen, konfigurasi `.ltx`, dan log selama mengembangkan fitur inspeksi item di S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
-
-- **Status saat ini:** Beta / WIP — **sebagian sudah berfungsi.** Tombol inspeksi sudah muncul dan beberapa item sudah bisa dijalankan.
-- **Kendala yang masih ada:** Animasi pada beberapa item masih kacau / belum pas dan sedang dalam tahap perbaikan.
-- **File target utama:** `mod_system_uni_inspect.ltx` (beserta penyesuaian HUD & posisi/orientasi per item).
-- **Catatan cache:** `dltx_use_cache 1` aktif di G.A.M.M.A. — pastikan perubahan config `.ltx` benar-benar terbaca saat tes ulang di game.
-- **Referensi & tools:** `FDDA Enhanced Animations`, `Artifacts Inspection Redone (1.3)`, `Blender 5.2 LTS` (`blender-xray v2.47.0`), `VS Code` (`AziatkaVictor.ltx-support`), `Google Antigravity`, `OMF Editor`, `OGF Editor`.
-
-### Log Progres
-
-| Tanggal | Perubahan | Hasil / Log | Langkah Selanjutnya |
-| :--- | :--- | :--- | :--- |
-| 2026-12-23 | Tes awal `item_visual = dynamics\devices\dev_bred\dev_bred.ogf` pada `[uni_insp_bread_anm_hud]` | Crash di `level fake_start` (`attachable_hud_item::load`) | Ganti sementara ke `.ogf` HUD referensi |
-| 2026-12-23 | Edit lanjutan konfigurasi mod dengan bantuan Google Antigravity | Tombol inspeksi sudah muncul dan sebagian item bisa dijalankan; animasi beberapa item masih kacau | Rapikan animasi serta penyesuaian posisi/orientasi item yang bermasalah |
-
-### Kontribusi
-
-Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`, referensi `.ogf`/`.omf`, atau skrip), silakan buka **Issue** dengan menyertakan nama item, deskripsi masalah, atau potongan log `xray_*.log` jika terjadi crash.
-
+>
+>**AI Disclaimer (ID):** Catatan, draf, konfigurasi, dan perubahan kode di repositori ini sepenuhnya dibuat dengan bantuan AI (termasuk Google Antigravity) karena pembuatnya tidak bisa ngoding. Jika ada yang ingin membantu, mengoreksi, atau berkontribusi lewat *Issue* atau *Pull Request*, silakan saja.
 ---
 
 ## (EN) English
@@ -76,3 +52,26 @@ If you spot an animation bug or know how to improve the `.ltx` configs, `.ogf`/`
 ### Як допомогти
 
 Якщо помітили помилку в анімації або знаєте, як покращити `.ltx`, посилання на `.ogf`/`.omf` чи скрипти — відкривайте **Issue** (бажано вказати назву предмета, опис проблеми або фрагмент `xray_*.log` у разі крашу) або надсилайте **Pull Request**.
+
+## (ID) Bahasa Indonesia
+
+Catatan eksperimen, konfigurasi `.ltx`, dan log selama mengembangkan fitur inspeksi item di S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
+
+- **Status saat ini:** Beta / WIP — **sebagian sudah berfungsi.** Tombol inspeksi sudah muncul dan beberapa item sudah bisa dijalankan.
+- **Kendala yang masih ada:** Animasi pada beberapa item masih kacau / belum pas dan sedang dalam tahap perbaikan.
+- **File target utama:** `mod_system_uni_inspect.ltx` (beserta penyesuaian HUD & posisi/orientasi per item).
+- **Catatan cache:** `dltx_use_cache 1` aktif di G.A.M.M.A. — pastikan perubahan config `.ltx` benar-benar terbaca saat tes ulang di game.
+- **Referensi & tools:** `FDDA Enhanced Animations`, `Artifacts Inspection Redone (1.3)`, `Blender 5.2 LTS` (`blender-xray v2.47.0`), `VS Code` (`AziatkaVictor.ltx-support`), `Google Antigravity`, `OMF Editor`, `OGF Editor`.
+
+### Log Progres
+
+| Tanggal | Perubahan | Hasil / Log | Langkah Selanjutnya |
+| :--- | :--- | :--- | :--- |
+| 2026-12-23 | Tes awal `item_visual = dynamics\devices\dev_bred\dev_bred.ogf` pada `[uni_insp_bread_anm_hud]` | Crash di `level fake_start` (`attachable_hud_item::load`) | Ganti sementara ke `.ogf` HUD referensi |
+| 2026-12-23 | Edit lanjutan konfigurasi mod dengan bantuan Google Antigravity | Tombol inspeksi sudah muncul dan sebagian item bisa dijalankan; animasi beberapa item masih kacau | Rapikan animasi serta penyesuaian posisi/orientasi item yang bermasalah |
+
+### Kontribusi
+
+Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`, referensi `.ogf`/`.omf`, atau skrip), silakan buka **Issue** dengan menyertakan nama item, deskripsi masalah, atau potongan log `xray_*.log` jika terjadi crash.
+
+---
