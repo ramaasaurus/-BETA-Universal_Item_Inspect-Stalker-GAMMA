@@ -19,6 +19,7 @@ local categories = {
         "mutant_part_flesh_meat", "mutant_part_krovosos_meat", "mutant_part_lurker_meat",
         "mutant_part_psevdodog_meat", "mutant_part_psysucker_meat",
         "mutant_part_snork_hand", "mutant_part_tushkano_meat",
+        "stroganina",
     } },
     { id = "medical", label = "st_uni_inspect_category_medical", items = {
         "bandage", "jgut", "medkit", "medkit_army", "medkit_scientic", "survival_kit",

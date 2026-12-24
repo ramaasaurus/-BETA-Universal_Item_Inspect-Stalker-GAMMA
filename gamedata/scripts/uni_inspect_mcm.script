@@ -5,6 +5,7 @@ local defaults = {
     ["aura/blue"] = 255,
     ["aura/opacity"] = 35,
     ["tuner/keybind"] = DIK_keys and DIK_keys.DIK_F6 or 0,
+    ["use/keybind"] = DIK_keys and DIK_keys.DIK_F or 0,
 }
 
 local item_fields = {
@@ -188,6 +189,15 @@ function on_mcm_load()
                     { id = "slide", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_menu_tuner", size = { 512, 50 }, spacing = 20 },
                     { id = "keybind", type = "key_bind", val = 2, def = defaults["tuner/keybind"] },
                     { id = "help", type = "desc", text = "ui_mcm_tuner_help" },
+                }
+            },
+            {
+                id = "use",
+                sh = true,
+                gr = {
+                    { id = "slide", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_menu_use", size = { 512, 50 }, spacing = 20 },
+                    { id = "keybind", type = "key_bind", val = 2, def = defaults["use/keybind"] },
+                    { id = "help", type = "desc", text = "ui_mcm_use_help" },
                 }
             },
         }

@@ -11,6 +11,7 @@ local inspect_light = nil
 local light_flag = false
 local light_brightness = 0
 local current_item_section = nil
+local cur_item_object = nil
 
 local ITEM_PREFIX = "uni_insp_"
 local INSPECT_SLOT = 14
@@ -103,6 +104,7 @@ local function cleanup_state()
     if hud_adjust then hud_adjust.enabled(false) end
     cur_anim_item = nil
     current_item_section = nil
+    cur_item_object = nil
     active_slot = nil
     is_inspecting = false
     is_releasing = false
@@ -151,6 +153,7 @@ function inspect(itm)
     is_inspecting = true
     cur_anim_item = sec .. "_hud"
     current_item_section = sec
+    cur_item_object = itm
 
     if zzz_ea_addon_backpack and zzz_ea_addon_backpack.actor_on_item_use then
         zzz_ea_addon_backpack.actor_on_item_use(itm)
@@ -238,6 +241,18 @@ function release_item()
     )
 end
 
+local function use_inspected_item()
+    if not (is_inspecting and not is_releasing) then return end
+    local itm = cur_item_object
+    if not itm then return end
+    if not db.actor or db.actor:active_slot() ~= INSPECT_SLOT then return end
+    -- FDDA Redone's own use path (animation + consume); no vanilla fallback.
+    if perform_item_use then
+        perform_item_use(itm)
+    end
+    release_item()
+end
+
 local MOVE_BIND_NAMES = {
     "kFWD", "kBACK", "kL_STRAFE", "kR_STRAFE",
     "kL_LOOKOUT", "kR_LOOKOUT", "kJUMP",
@@ -274,6 +289,15 @@ function on_key_press(dik)
         if uni_inspect_tuner and uni_inspect_tuner.start and current_item_section then
             uni_inspect_tuner.start(current_item_section, dik)
         end
+        return
+    end
+    local use_key = DIK_keys and DIK_keys.DIK_F
+    if uni_inspect_mcm and uni_inspect_mcm.get_config then
+        local configured_use_key = uni_inspect_mcm.get_config("use/keybind")
+        if configured_use_key ~= nil then use_key = configured_use_key end
+    end
+    if use_key and use_key ~= 0 and dik == use_key then
+        use_inspected_item()
         return
     end
     if not is_inspecting or is_releasing or cur_anim_item == nil then return end

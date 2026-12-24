@@ -19,3 +19,7 @@ Desktop.ini
 
 # Hapus tanda # di bawah kalau GEMINI.md mau disimpan lokal saja (tidak ikut ke GitHub)
 # GEMINI.md
+
+# Rilis / build (jangan di-commit)
+dist/
+*.zip

@@ -1,6 +1,5 @@
 # Universal Item Inspect — S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
-<<<<<<< HEAD
 **Status:** Beta / WIP · **Type:** in-game item inspection mod · **Focus:** food, drinks, medicine, and mutant meat
 
 > A personal modding project. It is still being tested in game, and some item assets or poses need more work.
@@ -9,73 +8,12 @@
 
 ---
 
-## Bahasa Indonesia
-
-Universal Item Inspect menambahkan aksi **Inspect** untuk melihat item di tangan pemain. Item dan pose inspect diatur lewat konfigurasi HUD; posisi tangan, posisi item, dan rotasi bisa disesuaikan lewat Live Editor.
-
-### Progres signifikan
-
-1. **Prototipe awal:** aksi Inspect dibuat memakai hook DLTX (`use2_functor` dan `use2_action_functor`) untuk makanan, minuman, dan rokok. HUD inspect memakai pola dummy item dari binocular.
-2. **Perbaikan model dan animasi:** referensi animasi tangan diambil dari Artifacts Inspection Redone. Model dunia yang tidak punya motion HUD dapat menyebabkan crash `model has no motion [idle]`, jadi asset HUD yang sesuai lebih aman dipakai.
-3. **Cakupan item diperluas:** sistem sekarang mencakup makanan, minuman, rokok, daging mutant, item medis, dan obat.
-4. **Pengaturan aura MCM:** ditambahkan lightning aura dengan kontrol enable, warna RGB, dan brightness/opacity.
-5. **Live Editor:** ditambahkan keybind MCM untuk membuka editor saat sedang inspect, slider per item untuk posisi tangan, posisi item, dan rotasi, serta penyimpanan override ke file live.
-6. **Checklist per item:** jendela editor dibagi menjadi tab **Live Editor** dan **Checklist**. Checkbox mencatat apakah asset/item serta pose sudah benar; status terakhir disimpan per item.
-7. **Config kategori:** pemetaan HUD dan asset dipisah menjadi file Drinks, Smoking, Food, Mutant Food, Medical, dan Drugs agar lebih mudah dicari dan dirawat.
-8. **Perbaikan medis terbaru:** Chlortetracycline tidak lagi mewarisi army medkit; analgetic punya section tablet sendiri; bandage, joint, marijuana, morphine, dan stimpack mendapat mapping asset yang diperbarui. Beberapa hasil masih perlu dikonfirmasi dalam game.
-
-### File utama
-
-- `gamedata/configs/mod_system_uni_inspect.ltx` — hook Inspect dan base HUD.
-- `gamedata/configs/mod_system_uni_inspect_drinks.ltx`
-- `gamedata/configs/mod_system_uni_inspect_smoking.ltx`
-- `gamedata/configs/mod_system_uni_inspect_food.ltx`
-- `gamedata/configs/mod_system_uni_inspect_mutant_food.ltx`
-- `gamedata/configs/mod_system_uni_inspect_medical.ltx`
-- `gamedata/configs/mod_system_uni_inspect_drugs.ltx` — pemetaan section item ke HUD dan `item_visual` per kategori.
-- `gamedata/configs/mod_system_uni_inspect_live.ltx` — override pose dan status checklist dari Live Editor.
-- `gamedata/scripts/uni_inspect.script`, `uni_inspect_mcm.script`, `uni_inspect_tuner.script`, `uni_inspect_categories.script` — logic inspect, MCM, editor, dan kategori.
-
-> `mod_system_uni_inspect.ltx` jangan dihapus: file kategori memerlukan base HUD dan hook item dari file tersebut.
-
-### Item yang masih perlu dicek
-
-Laporan terbaru pengguna menyebut beberapa masalah asset: Chlortetracycline tampil seperti army medkit; bandage, cocaine, dan tourniquet tidak terlihat; joint dan marijuana tampil seperti roti; morphine memakai syringe yang salah; metamizole/analgetic perlu model seperti tablet; stimpack dasar tampil seperti suntikan. Mapping beberapa di antaranya sudah diubah, tetapi belum semuanya diuji ulang dalam game.
-
-Checklist yang tersimpan adalah status terakhir, bukan riwayat bertanggal. `cocaine` dan `jgut` (tourniquet) saat ini menunjuk ke asset HUD yang ditemukan di mod aktif, tetapi pengguna masih perlu memastikan tampil di game. Keterangan untuk item nomor 10 pada laporan sebelumnya belum ada; screenshot-nya tampak menunjukkan medkit.
-
-### Instalasi dan catatan
-
-- Jalankan di Anomaly/G.A.M.M.A. dengan modded exes dan DLTX aktif.
-- Letakkan mod di bawah mod inspect/animasi yang menjadi sumber referensi assetnya, termasuk Artifacts Inspection Redone dan FDDA.
-- G.A.M.M.A. memakai cache DLTX; perubahan `.ltx` mungkin perlu cache dimuat ulang sebelum hasilnya terlihat.
-- Asset HUD harus cocok dengan motion yang dipakai. Menggunakan model dunia biasa sebagai HUD bisa membuat item tidak tampil atau menyebabkan crash.
-
-### Kontribusi dan laporan bug
-
-Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`, referensi `.ogf`/`.omf`, atau skrip), silakan [buka Issue di GitHub](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) dengan menyertakan nama item, deskripsi masalah, atau potongan log `xray_*.log` jika terjadi crash. **Tapi jangan berharap banyak, aku gabisa ngoding soalnya.**
-
-### To-do berikutnya
-
-1. [x] Tambahkan catatan jujur di kontribusi: “tapi jangan berharap banyak, aku gabisa ngoding soalnya”.
-2. [x] Buat teks **Issue** berwarna biru dan langsung membuka halaman pembuatan Issue dengan link Markdown: `[buka Issue](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new)`.
-3. [x] Tambahkan link unduhan bergaya “Click here” ke ZIP source branch `main`.
-4. [ ] Tambahkan item makanan, minuman, dan obat yang belum masuk daftar sekarang.
-5. [ ] Buat daftar kategori baru untuk item lain di luar fokus saat ini.
-6. [ ] Rapikan posisi item di tangan lewat Live Editor dan tandai hasilnya di checklist.
-7. [ ] Pertimbangkan pemisahan logic/config lebih lanjut per kategori: makanan, minuman, medis, daging mutant, dan makanan dari daging mutant.
-8. [ ] Buat daftar item per section yang masih berantakan, memakai asset yang salah, atau belum menampilkan item saat inspect.
-9. [ ] Rapikan metadata GitHub: deskripsi singkat repository, topics, serta info status/download yang sesuai.
-
-=======
-**S.T.A.L.K.E.R. Anomaly / G.A.M.M.A. — Modding Notes & Progress (WIP)**
+> **AI Disclaimer (EN):** All notes, drafts, configs, and code changes in this repository are 100% AI-generated / AI-assisted because the author does not know how to code. If you would like to help, fix things, or contribute via an Issue or Pull Request, feel free to do so.
 >
-> **AI Disclaimer (EN):** All notes, drafts, configs, and code changes in this repository are 100% AI-generated / AI-assisted (including Google Antigravity) because the author does not know how to code. If you would like to help, fix things, or contribute via an Issue or Pull Request, feel free to do so.
+> **AI Disclaimer (UK):** Усі нотатки, чернетки, конфіги та зміни коду в цьому репозиторії повністю створено за допомогою ШІ, оскільки автор не вміє програмувати. Якщо хочете допомогти, виправити щось або зробити внесок через Issue чи Pull Request — ласкаво просимо.
 >
-> **AI Disclaimer (UK):** Усі нотатки, чернетки, конфіги та зміни коду в цьому репозиторії повністю створено за допомогою ШІ (зокрема Google Antigravity), оскільки автор не вміє програмувати. Якщо хочете допомогти, виправити щось або зробити внесок через Issue чи Pull Request — ласкаво просимо.
->
->**AI Disclaimer (ID):** Catatan, draf, konfigurasi, dan perubahan kode di repositori ini sepenuhnya dibuat dengan bantuan AI (termasuk Google Antigravity) karena pembuatnya tidak bisa ngoding. Jika ada yang ingin membantu, mengoreksi, atau berkontribusi lewat *Issue* atau *Pull Request*, silakan saja.
->>>>>>> dd3e60bc8dc9597753315fdfddf2be0938eb969d
+> **AI Disclaimer (ID):** Catatan, draf, konfigurasi, dan perubahan kode di repositori ini sepenuhnya dibuat dengan bantuan AI karena pembuatnya tidak bisa ngoding. Jika ada yang ingin membantu, mengoreksi, atau berkontribusi lewat *Issue* atau *Pull Request*, silakan saja.
+
 ---
 
 ## English
@@ -92,6 +30,7 @@ Universal Item Inspect adds an **Inspect** action so the player can view an item
 6. **Per-item checklist:** the editor window has **Live Editor** and **Checklist** tabs. Checkboxes record whether an item/asset and its pose look correct; the latest state is saved per item.
 7. **Category configs:** HUD and asset mappings were split into Drinks, Smoking, Food, Mutant Food, Medical, and Drugs files for easier maintenance.
 8. **Recent medical fixes:** Chlortetracycline no longer inherits the army medkit; analgetic has its own tablet section; bandage, joint, marijuana, morphine, and the basic stimpack have updated asset mappings. Some results still need in-game confirmation.
+9. **Use while inspecting:** a configurable MCM keybind (default `F`) that, while inspecting, consumes/uses the item instantly through FDDA Redone's own use path (`perform_item_use`). No vanilla fallback (the mod requires FDDA).
 
 ### Main files
 
@@ -165,7 +104,6 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 - `gamedata/configs/mod_system_uni_inspect_live.ltx` — позиції з Live Editor і стан чеклисту.
 - `gamedata/scripts/uni_inspect.script`, `uni_inspect_mcm.script`, `uni_inspect_tuner.script` та `uni_inspect_categories.script` — логіка огляду, MCM, редактор і категорії.
 
-<<<<<<< HEAD
 > Не видаляйте `mod_system_uni_inspect.ltx`: категорії використовують базовий HUD і хуки предметів із цього файлу.
 
 ### Предмети, які ще треба перевірити
@@ -183,7 +121,7 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 
 ### Допомога та повідомлення про помилки
 
-Якщо ви знайшли помилку анімації або маєте пропозиції щодо `.ltx`, посилань на `.ogf`/`.omf` чи скриптів, [створіть Issue на GitHub](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) і вкажіть предмет, короткий опис та рядки з `xray_*.log`, якщо гра вилітає. **Але не очікуйте забагато — я не вмію програмувати.**
+Якщо ви знайшли помилку анімації або маєте пропозиції щодо `.ltx`, посилань на `.огf`/`.omf` чи скриптів, [створіть Issue на GitHub](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) і вкажіть предмет, короткий опис та рядки з `xray_*.log`, якщо гра вилітає. **Але не очікуйте забагато — я не вмію програмувати.**
 
 ### Наступні кроки
 
@@ -196,15 +134,15 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 7. [ ] Розглянути подальший поділ логіки/конфігів за категоріями: їжа, напої, медичні предмети, м'ясо мутантів і страви з м'яса мутантів.
 8. [ ] Скласти список предметів у кожній секції з поганим виглядом, неправильною моделлю або без моделі під час огляду.
 9. [ ] Упорядкувати метадані GitHub: короткий опис репозиторію, topics і точну інформацію про статус/завантаження.
-=======
-Якщо помітили помилку в анімації або знаєте, як покращити `.ltx`, посилання на `.ogf`/`.omf` чи скрипти — відкривайте **Issue** (бажано вказати назву предмета, опис проблеми або фрагмент `xray_*.log` у разі крашу) або надсилайте **Pull Request**.
 
-## (ID) Bahasa Indonesia
+---
 
-Catatan eksperimen, konfigurasi `.ltx`, dan log selama mengembangkan fitur inspeksi item di S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
+## Bahasa Indonesia
+
+Catatan pengembangan, konfigurasi `.ltx`, dan log untuk fitur inspeksi item di S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
 
 - **Status saat ini:** Beta / WIP — **sebagian sudah berfungsi.** Tombol inspeksi sudah muncul dan beberapa item sudah bisa dijalankan.
-- **Kendala yang masih ada:** Animasi pada beberapa item masih kacau / belum pas dan sedang dalam tahap perbaikan.
+- **Kendala yang masih ada:** Posisi, aset, atau animasi beberapa item belum pas; masih dalam tahap perbaikan.
 - **File target utama:** `mod_system_uni_inspect.ltx` (beserta penyesuaian HUD & posisi/orientasi per item).
 - **Catatan cache:** `dltx_use_cache 1` aktif di G.A.M.M.A. — pastikan perubahan config `.ltx` benar-benar terbaca saat tes ulang di game.
 - **Referensi & tools:** `FDDA Enhanced Animations`, `Artifacts Inspection Redone (1.3)`, `Blender 5.2 LTS` (`blender-xray v2.47.0`), `VS Code` (`AziatkaVictor.ltx-support`), `Google Antigravity`, `OMF Editor`, `OGF Editor`.
@@ -214,11 +152,10 @@ Catatan eksperimen, konfigurasi `.ltx`, dan log selama mengembangkan fitur inspe
 | Tanggal | Perubahan | Hasil / Log | Langkah Selanjutnya |
 | :--- | :--- | :--- | :--- |
 | 2026-12-23 | Tes awal `item_visual = dynamics\devices\dev_bred\dev_bred.ogf` pada `[uni_insp_bread_anm_hud]` | Crash di `level fake_start` (`attachable_hud_item::load`) | Ganti sementara ke `.ogf` HUD referensi |
-| 2026-12-23 | Edit lanjutan konfigurasi mod dengan bantuan Google Antigravity | Tombol inspeksi sudah muncul dan sebagian item bisa dijalankan; animasi beberapa item masih kacau | Rapikan animasi serta penyesuaian posisi/orientasi item yang bermasalah |
+| 2026-12-23 | Pengeditan lanjutan konfigurasi mod dengan bantuan Google Antigravity | Tombol inspeksi sudah muncul; sebagian item belum pas | Rapikan animasi serta posisi/orientasi item |
+| 2026-12-24 | Rapikan log/README; rokok → `smokes\joint.ogf` / `smokes\handroll.ogf`; hapus `anm_*` kosong ransum; tambah `stroganina`; `jgut` → `bandage_hud` | Rokok tak lagi tampil sebagai roti; ransum tak lagi crash | Konfirmasi `stroganina` di game; tes semua perubahan |
+| 2026-12-24 | Fitur use saat inspect: keybind MCM (default `F`) → `perform_item_use` (FDDA, tanpa fallback vanilla) | Item terpakai + animasi FDDA Redone saat inspect | Konfirmasi di game |
 
 ### Kontribusi
 
 Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`, referensi `.ogf`/`.omf`, atau skrip), silakan buka **Issue** dengan menyertakan nama item, deskripsi masalah, atau potongan log `xray_*.log` jika terjadi crash.
-
----
->>>>>>> dd3e60bc8dc9597753315fdfddf2be0938eb969d
