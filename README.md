@@ -4,7 +4,7 @@
 
 > A personal modding project. It is still being tested in game, and some item assets or poses need more work.
 
-**Quick links:** [Open a GitHub Issue](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/issues/new) · [Click here to download the source ZIP](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/archive/refs/tags/v0.3.zip)
+**Quick links:** [Open a GitHub Issue](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/issues/new) · [Click here to download the source ZIP](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/releases/download/v0.3/Universal_Item_Inspect_v0.3.zip)
 
 ---
 
