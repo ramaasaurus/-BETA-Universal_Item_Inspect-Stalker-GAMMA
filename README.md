@@ -4,7 +4,7 @@
 
 > A personal modding project. It is still being tested in game, and some item assets or poses need more work.
 
-**Quick links:** [Open a GitHub Issue](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) · [Click here to download the source ZIP](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/archive/refs/tags/v0.5.zip)
+**Quick links:** [Open a GitHub Issue](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/issues/new) · [Click here to download the source ZIP](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/archive/refs/tags/v0.3.zip)
 
 ---
 
@@ -58,7 +58,7 @@ The checklist stores the latest state, not a dated history. `cocaine` and `jgut`
 
 ### Contributing and bug reports
 
-If you find an animation bug or have suggestions for `.ltx` configs, `.ogf`/`.omf` references, or scripts, please [open a GitHub Issue](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) with the item name, a short description, and relevant `xray_*.log` lines if the game crashes. **Please don't expect too much, though; I can't code.**
+If you find an animation bug or have suggestions for `.ltx` configs, `.ogf`/`.omf` references, or scripts, please [open a GitHub Issue](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/issues/new) with the item name, a short description, and relevant `xray_*.log` lines if the game crashes. **Please don't expect too much, though; I can't code.**
 
 ### Next steps
 
@@ -116,7 +116,7 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 
 ### Допомога та повідомлення про помилки
 
-Якщо ви знайшли помилку анімації або маєте пропозиції щодо `.ltx`, посилань на `.огf`/`.omf` чи скриптів, [створіть Issue на GitHub](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) і вкажіть предмет, короткий опис та рядки з `xray_*.log`, якщо гра вилітає. **Але не очікуйте забагато — я не вмію програмувати.**
+Якщо ви знайшли помилку анімації або маєте пропозиції щодо `.ltx`, посилань на `.огf`/`.omf` чи скриптів, [створіть Issue на GitHub](https://github.com/ramaasaurus/-BETA-Universal_Item_Inspect-Stalker-GAMMA/issues/new) і вкажіть предмет, короткий опис та рядки з `xray_*.log`, якщо гра вилітає. **Але не очікуйте забагато — я не вмію програмувати.**
 
 ### Наступні кроки
 
