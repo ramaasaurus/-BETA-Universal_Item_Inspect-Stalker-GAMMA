@@ -4,8 +4,11 @@ local defaults = {
     ["aura/green"] = 145,
     ["aura/blue"] = 255,
     ["aura/opacity"] = 35,
+    ["aura/fx"] = 0,
+    ["tuner/enabled"] = false,
     ["tuner/keybind"] = DIK_keys and DIK_keys.DIK_F6 or 0,
-    ["use/keybind"] = DIK_keys and DIK_keys.DIK_F or 0,
+    ["use/item_keybind"] = 338, -- MCM key value: Mouse 2 / right mouse button.
+    ["details/keybind"] = DIK_keys and DIK_keys.DIK_I or 23,
 }
 
 local item_fields = {
@@ -180,6 +183,7 @@ function on_mcm_load()
                     { id = "green", type = "track", val = 2, def = 145, min = 0, max = 255, step = 1 },
                     { id = "blue", type = "track", val = 2, def = 255, min = 0, max = 255, step = 1 },
                     { id = "opacity", type = "track", val = 2, def = 35, min = 0, max = 100, step = 1 },
+                    { id = "fx", type = "list", val = 2, content = { {0, "Off"}, {1, "Swirl / Angin"}, {2, "Petir / Electra"}, {3, "Warp / Distorsi"} }, def = defaults["aura/fx"] },
                 }
             },
             {
@@ -187,6 +191,7 @@ function on_mcm_load()
                 sh = true,
                 gr = {
                     { id = "slide", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_menu_tuner", size = { 512, 50 }, spacing = 20 },
+                    { id = "enabled", type = "check", val = 1, def = defaults["tuner/enabled"] },
                     { id = "keybind", type = "key_bind", val = 2, def = defaults["tuner/keybind"] },
                     { id = "help", type = "desc", text = "ui_mcm_tuner_help" },
                 }
@@ -196,8 +201,17 @@ function on_mcm_load()
                 sh = true,
                 gr = {
                     { id = "slide", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_menu_use", size = { 512, 50 }, spacing = 20 },
-                    { id = "keybind", type = "key_bind", val = 2, def = defaults["use/keybind"] },
+                    { id = "item_keybind", type = "key_bind", val = 2, def = defaults["use/item_keybind"] },
                     { id = "help", type = "desc", text = "ui_mcm_use_help" },
+                }
+            },
+            {
+                id = "details",
+                sh = true,
+                gr = {
+                    { id = "slide", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_menu_details", size = { 512, 50 }, spacing = 20 },
+                    { id = "keybind", type = "key_bind", val = 2, def = defaults["details/keybind"] },
+                    { id = "help", type = "desc", text = "ui_mcm_details_help" },
                 }
             },
         }

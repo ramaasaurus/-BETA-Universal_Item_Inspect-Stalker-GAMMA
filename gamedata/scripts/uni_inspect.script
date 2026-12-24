@@ -12,6 +12,8 @@ local light_flag = false
 local light_brightness = 0
 local current_item_section = nil
 local cur_item_object = nil
+local original_popup_add_message = nil
+local details_open_pending = false
 
 local ITEM_PREFIX = "uni_insp_"
 local INSPECT_SLOT = 14
@@ -100,11 +102,16 @@ function on_inspect_mcm_change()
 end
 
 local function cleanup_state()
+    if ui_itm_details and ui_itm_details.GUI and ui_itm_details.GUI.IsShown
+        and ui_itm_details.GUI:IsShown() and ui_itm_details.GUI.Close then
+        ui_itm_details.GUI:Close()
+    end
     aura_off()
     if hud_adjust then hud_adjust.enabled(false) end
     cur_anim_item = nil
     current_item_section = nil
     cur_item_object = nil
+    details_open_pending = false
     active_slot = nil
     is_inspecting = false
     is_releasing = false
@@ -116,6 +123,7 @@ local function patch_ui_popup()
 
     if ui_popup_messages and ui_popup_messages.GUI and ui_popup_messages.GUI.AddMessage then
         local originalPopup = ui_popup_messages.GUI.AddMessage
+        original_popup_add_message = originalPopup
 
         ui_popup_messages.GUI.AddMessage = function(self, msg, icon)
             if is_inspecting or cur_anim_item ~= nil then
@@ -136,6 +144,65 @@ function st_inspect(itm)
     end
     return game.translate_string("st_uni_inspect")
 end
+
+-- Bypasses the popup suppression above so the hint shows during inspect.
+local function display_key_name(key)
+    if key == nil or key == 0 then return "Unbound" end
+    if key == 338 then return "Right Mouse Button" end
+    if ui_mcm and ui_mcm.display_key then
+        local ok, displayed = pcall(ui_mcm.display_key, key)
+        if ok and displayed and displayed ~= "<!!!>" then return displayed end
+    end
+    return "Key " .. tostring(key)
+end
+
+local function show_inspect_hint()
+    local can_send_tip = news_manager and news_manager.send_tip and db.actor
+    local can_use_popup = ui_popup_messages and ui_popup_messages.GUI and original_popup_add_message
+    if not can_send_tip and not can_use_popup then return end
+
+    local use_key = uni_inspect_mcm and uni_inspect_mcm.get_config
+        and uni_inspect_mcm.get_config("use/item_keybind")
+    if use_key == nil then use_key = 338 end
+    local details_key = uni_inspect_mcm and uni_inspect_mcm.get_config
+        and uni_inspect_mcm.get_config("details/keybind")
+    if details_key == nil then details_key = DIK_keys and DIK_keys.DIK_I or 23 end
+
+    local message = string.format(game.translate_string("st_uni_inspect_use_hint"),
+        display_key_name(use_key), display_key_name(details_key))
+    if can_send_tip then
+        news_manager.send_tip(db.actor, message, nil, nil, 5000)
+    elseif can_use_popup then
+        original_popup_add_message(ui_popup_messages.GUI, message)
+    end
+end
+
+local function show_inspected_item_details()
+    local item = cur_item_object
+    if not (is_inspecting and item and ui_itm_details and ui_itm_details.start) then return end
+    local gui = ui_itm_details.GUI
+    if gui and gui.IsShown and gui:IsShown() then
+        if gui.Close then gui:Close() end
+        return
+    end
+    if details_open_pending then return end
+
+    -- Defer opening until this key event has finished. UIItemSheet closes on
+    -- any keypress, so opening it synchronously consumes the same key and
+    -- immediately unregisters the window.
+    details_open_pending = true
+    level.add_call(
+        function() return true end,
+        function()
+            details_open_pending = false
+            if is_inspecting and cur_item_object == item and ui_itm_details
+                and ui_itm_details.start then
+                ui_itm_details.start(item)
+            end
+        end
+    )
+end
+
 
 function inspect(itm)
     if not itm or not db.actor then return end
@@ -201,12 +268,17 @@ function inspect(itm)
             level.enable_input()
             aura_on()
             apply_item_transform(sec)
+            show_inspect_hint()
         end
     )
 end
 
 function release_item()
     if is_releasing or not db.actor then return end
+    if ui_itm_details and ui_itm_details.GUI and ui_itm_details.GUI.IsShown
+        and ui_itm_details.GUI:IsShown() and ui_itm_details.GUI.Close then
+        ui_itm_details.GUI:Close()
+    end
 
     local item = db.actor:item_in_slot(INSPECT_SLOT)
     if not item or string.find(item:section(), "^" .. ITEM_PREFIX) ~= 1 then
@@ -246,10 +318,12 @@ local function use_inspected_item()
     local itm = cur_item_object
     if not itm then return end
     if not db.actor or db.actor:active_slot() ~= INSPECT_SLOT then return end
-    -- FDDA Redone's own use path (animation + consume); no vanilla fallback.
-    if perform_item_use then
-        perform_item_use(itm)
-    end
+    -- FDDA Redone defines this function inside its script module.
+    -- Keep inspection active if FDDA is unavailable so the keypress cannot
+    -- silently cancel the inspect without using the item.
+    local fdda = liz_fdda_redone_consumables
+    if not fdda or type(fdda.perform_item_use) ~= "function" then return end
+    fdda.perform_item_use(itm)
     release_item()
 end
 
@@ -285,16 +359,41 @@ function on_key_press(dik)
         local configured_key = uni_inspect_mcm.get_config("tuner/keybind")
         if configured_key ~= nil then tuner_key = configured_key end
     end
-    if can_open_tuner() and tuner_key and tuner_key ~= 0 and dik == tuner_key then
+    local tuner_enabled = uni_inspect_mcm and uni_inspect_mcm.get_config
+        and uni_inspect_mcm.get_config("tuner/enabled") == true
+    if tuner_enabled and can_open_tuner() and tuner_key and tuner_key ~= 0 and dik == tuner_key then
+        if ui_itm_details and ui_itm_details.GUI and ui_itm_details.GUI.IsShown
+            and ui_itm_details.GUI:IsShown() and ui_itm_details.GUI.Close then
+            ui_itm_details.GUI:Close()
+        end
         if uni_inspect_tuner and uni_inspect_tuner.start and current_item_section then
             uni_inspect_tuner.start(current_item_section, dik)
         end
         return
     end
-    local use_key = DIK_keys and DIK_keys.DIK_F
+    local details_key = DIK_keys and DIK_keys.DIK_I
+    local use_key = 338 -- MCM key value: Mouse 2 / right mouse button.
     if uni_inspect_mcm and uni_inspect_mcm.get_config then
-        local configured_use_key = uni_inspect_mcm.get_config("use/keybind")
+        local configured_details_key = uni_inspect_mcm.get_config("details/keybind")
+        if configured_details_key ~= nil then details_key = configured_details_key end
+        local configured_use_key = uni_inspect_mcm.get_config("use/item_keybind")
         if configured_use_key ~= nil then use_key = configured_use_key end
+    end
+
+    local details_gui = ui_itm_details and ui_itm_details.GUI
+    if details_gui and details_gui.IsShown and details_gui:IsShown() then
+        if details_key and details_key > 0 and dik == details_key then
+            if details_gui.Close then details_gui:Close() end
+        elseif use_key and use_key ~= 0 and dik == use_key then
+            if details_gui.Close then details_gui:Close() end
+            use_inspected_item()
+        end
+        -- Let UIItemSheet close itself for other keys, without ending inspect.
+        return
+    end
+    if is_inspecting and details_key and details_key > 0 and dik == details_key then
+        show_inspected_item_details()
+        return
     end
     if use_key and use_key ~= 0 and dik == use_key then
         use_inspected_item()

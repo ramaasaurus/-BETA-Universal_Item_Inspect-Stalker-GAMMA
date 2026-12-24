@@ -23,3 +23,9 @@ Desktop.ini
 # Rilis / build (jangan di-commit)
 dist/
 *.zip
+# Personal / agent-only notes (keep local; do not publish)
+DEVLOG.md
+LOG_PERUBAHAN.md
+GEMINI.md
+README-agent.md
+README_INSTALL.txt

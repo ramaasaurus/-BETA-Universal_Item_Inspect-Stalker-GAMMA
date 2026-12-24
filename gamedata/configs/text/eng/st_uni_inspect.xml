@@ -11,16 +11,21 @@
 	</string>
 	<string id="ui_mcm_menu_aura"><text>Lightning Aura</text></string>
 	<string id="ui_mcm_menu_tuner"><text>Live Item Position Editor</text></string>
+	<string id="ui_mcm_tuner_enabled"><text>Enable live position editor</text></string>
 	<string id="ui_mcm_aura_enable"><text>Enable lightning aura</text></string>
 	<string id="ui_mcm_aura_red"><text>Lightning red</text></string>
 	<string id="ui_mcm_aura_green"><text>Lightning green</text></string>
 	<string id="ui_mcm_aura_blue"><text>Lightning blue</text></string>
 	<string id="ui_mcm_aura_opacity"><text>Lightning brightness</text></string>
 	<string id="ui_mcm_tuner_keybind"><text>Live editor keybind</text></string>
-	<string id="ui_mcm_tuner_help"><text>While inspecting an item, press this key to adjust its position live.</text></string>
+	<string id="ui_mcm_tuner_help"><text>Enable this option before using the keybind. Your saved item positions stay active when the editor is off.</text></string>
 	<string id="ui_mcm_menu_use"><text>Use inspected item</text></string>
-	<string id="ui_mcm_use_keybind"><text>Use-while-inspecting keybind</text></string>
-	<string id="ui_mcm_use_help"><text>While inspecting an item, press this key to consume/use it instantly with the FDDA Redone animation. Any other key closes the inspect.</text></string>
+	<string id="ui_mcm_use_item_keybind"><text>Use-while-inspecting keybind</text></string>
+	<string id="ui_mcm_use_help"><text>While inspecting, press this key to use the item with its FDDA animation. Use the separate Details keybind to open the item's Details window.</text></string>
+	<string id="ui_mcm_menu_details"><text>Inspected item details</text></string>
+	<string id="ui_mcm_details_keybind"><text>Show item details keybind</text></string>
+	<string id="ui_mcm_details_help"><text>While inspecting, press this key to open the item's Details window. Press it again to close; the Use key still uses the item, and other keys close the window while keeping inspect active.</text></string>
+	<string id="st_uni_inspect_use_hint"><text>Press "%s" to use the inspected item or "%s" to view its details. You can change both keybinds in the MCM menu.</text></string>
 	<string id="ui_mcm_uni_inspect_aura_enable">
 		<text>Show item aura</text>
 	</string>

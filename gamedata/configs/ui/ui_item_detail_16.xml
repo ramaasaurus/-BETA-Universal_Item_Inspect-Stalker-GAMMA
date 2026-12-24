@@ -1,0 +1,63 @@
+<w>
+	<!-- Compact 9:16 item-details panel, centered in the 1024x768 UI canvas. -->
+	<itm_details x="724" y="135" width="280" height="498" stretch="1">
+		<background x="0" y="0" width="280" height="498" stretch="1">
+			<texture>ui_inGame2_item_2_background</texture>
+		</background>
+
+		<cap x="75" y="15" width="195" height="29">
+			<text complex_mode="1" r="200" g="200" b="200" vert_align="c" align="c" font="letterica18"/>
+		</cap>
+		<btn_back x="10" y="15" width="58" height="29">
+			<text r="150" g="150" b="150" font="letterica16" align="c">ui_mm_back</text>
+			<texture>ui_button_ordinary</texture>
+		</btn_back>
+
+		<scroll_view x="10" y="58" width="260" height="428" right_ident="0" left_ident="8" top_indent="0" bottom_indent="0" vert_interval="0" always_show_scroll="0"/>
+
+		<form x="0" y="0" width="260" height="10">
+			<ico x="55" y="0" width="150" height="105" stretch="1"/>
+			<pic x="0" y="0" width="32" height="42" stretch="1"/>
+			<cont x="0" y="0" width="250" height="31" stretch="1"/>
+
+			<text_s_l x="0" y="0" width="250" height="25">
+				<text complex_mode="1" r="150" g="150" b="150" vert_align="c" align="l" font="letterica16"/>
+			</text_s_l>
+			<text_b_l x="0" y="0" width="250" height="25">
+				<text complex_mode="1" r="150" g="150" b="150" vert_align="c" align="l" font="letterica18"/>
+			</text_b_l>
+			<text_s_c x="0" y="0" width="250" height="25">
+				<text complex_mode="1" r="70" g="70" b="70" align="c" font="letterica16"/>
+			</text_s_c>
+			<text_b_c x="0" y="0" width="250" height="25">
+				<text complex_mode="1" r="150" g="150" b="150" align="c" font="letterica18"/>
+			</text_b_c>
+
+			<pic_line x="0" y="0" width="260" height="16" stretch="1">
+				<texture>ui_itm_line</texture>
+			</pic_line>
+		</form>
+
+		<upgrade_tree x="0" y="0" width="260" height="410" right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" vert_interval="0" always_show_scroll="0" scroll_profile="hidden">
+			<st x="0" y="0" width="260" height="105"/>
+			<row_cells>
+				<cell_1  x="15"  y="0"  width="62" height="40"/>
+				<cell_1b x="15"  y="22" width="62" height="40"/>
+				<cell_2  x="15"  y="44" width="62" height="40"/>
+				<cell_3  x="99"  y="0"  width="62" height="40"/>
+				<cell_3b x="99"  y="22" width="62" height="40"/>
+				<cell_4  x="99"  y="44" width="62" height="40"/>
+				<cell_5  x="183" y="0"  width="62" height="40"/>
+				<cell_5b x="183" y="22" width="62" height="40"/>
+				<cell_6  x="183" y="44" width="62" height="40"/>
+			</row_cells>
+			<cell_upgrade>
+				<btn x="0" y="0" width="62" height="40">
+					<texture>ui_button_upgr</texture>
+				</btn>
+				<ico x="0" y="0" width="62" height="40"/>
+				<cell x="62" y="0" width="62" height="40"/>
+			</cell_upgrade>
+		</upgrade_tree>
+	</itm_details>
+</w>

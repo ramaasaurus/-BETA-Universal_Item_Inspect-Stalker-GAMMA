@@ -20,6 +20,78 @@
 
 [uni_insp_mutant_part_tushkano_meat_hud]:uni_insp_sausage_hud
 
+;; --- COOKED MUTANT MEAT (G.A.M.M.A. meat_<type> variants) ---
+;; Match the cooked meat models assigned by G.A.M.M.A.'s mutant item configs.
+[uni_insp_meat_tushkano_hud]:uni_insp_base_item
+hud = uni_insp_meat_tushkano_anm_hud
+[uni_insp_meat_tushkano_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_chimera.ogf
+[uni_insp_meat_tushkano_a_hud]:uni_insp_meat_tushkano_hud
+[uni_insp_meat_tushkano_b_hud]:uni_insp_meat_tushkano_hud
+
+[uni_insp_meat_dog_hud]:uni_insp_base_item
+hud = uni_insp_meat_dog_anm_hud
+[uni_insp_meat_dog_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_dog.ogf
+[uni_insp_meat_dog_a_hud]:uni_insp_meat_dog_hud
+[uni_insp_meat_dog_b_hud]:uni_insp_meat_dog_hud
+
+[uni_insp_meat_pseudodog_hud]:uni_insp_base_item
+hud = uni_insp_meat_pseudodog_anm_hud
+[uni_insp_meat_pseudodog_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_psdog.ogf
+[uni_insp_meat_pseudodog_a_hud]:uni_insp_meat_pseudodog_hud
+[uni_insp_meat_pseudodog_b_hud]:uni_insp_meat_pseudodog_hud
+
+[uni_insp_meat_flesh_hud]:uni_insp_base_item
+hud = uni_insp_meat_flesh_anm_hud
+[uni_insp_meat_flesh_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_psdog.ogf
+[uni_insp_meat_flesh_a_hud]:uni_insp_meat_flesh_hud
+[uni_insp_meat_flesh_b_hud]:uni_insp_meat_flesh_hud
+
+[uni_insp_meat_boar_hud]:uni_insp_base_item
+hud = uni_insp_meat_boar_anm_hud
+[uni_insp_meat_boar_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_psdog.ogf
+[uni_insp_meat_boar_a_hud]:uni_insp_meat_boar_hud
+[uni_insp_meat_boar_b_hud]:uni_insp_meat_boar_hud
+
+[uni_insp_meat_snork_hud]:uni_insp_base_item
+hud = uni_insp_meat_snork_anm_hud
+[uni_insp_meat_snork_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_bloodsucker.ogf
+[uni_insp_meat_snork_a_hud]:uni_insp_meat_snork_hud
+[uni_insp_meat_snork_b_hud]:uni_insp_meat_snork_hud
+
+[uni_insp_meat_bloodsucker_hud]:uni_insp_base_item
+hud = uni_insp_meat_bloodsucker_anm_hud
+[uni_insp_meat_bloodsucker_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_bloodsucker.ogf
+[uni_insp_meat_bloodsucker_a_hud]:uni_insp_meat_bloodsucker_hud
+[uni_insp_meat_bloodsucker_b_hud]:uni_insp_meat_bloodsucker_hud
+
+[uni_insp_meat_psysucker_hud]:uni_insp_base_item
+hud = uni_insp_meat_psysucker_anm_hud
+[uni_insp_meat_psysucker_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_psdog.ogf
+[uni_insp_meat_psysucker_a_hud]:uni_insp_meat_psysucker_hud
+[uni_insp_meat_psysucker_b_hud]:uni_insp_meat_psysucker_hud
+
+[uni_insp_meat_lurker_hud]:uni_insp_base_item
+hud = uni_insp_meat_lurker_anm_hud
+[uni_insp_meat_lurker_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_psdog.ogf
+[uni_insp_meat_lurker_a_hud]:uni_insp_meat_lurker_hud
+[uni_insp_meat_lurker_b_hud]:uni_insp_meat_lurker_hud
+
+[uni_insp_meat_chimera_hud]:uni_insp_base_item
+hud = uni_insp_meat_chimera_anm_hud
+[uni_insp_meat_chimera_anm_hud]:uni_insp_sausage_anm_hud
+item_visual = dynamics\weapons\wpn_eat\food\wpn_eat_plate_chimera.ogf
+[uni_insp_meat_chimera_a_hud]:uni_insp_meat_chimera_hud
+[uni_insp_meat_chimera_b_hud]:uni_insp_meat_chimera_hud
+
 ;; --- MANGKUK / COOKED MUTANT MEAT (stroganina) ---
 ;; ponytail: meat_flesh_cooked.ogf is a pickup/icon model, may show no-asset in HUD; confirm in-game.
 [uni_insp_stroganina_hud]:uni_insp_base_item
@@ -28,6 +100,6 @@ hud							= uni_insp_stroganina_anm_hud
 [uni_insp_stroganina_anm_hud]:uni_insp_base_hud
 item_position				= 0.01, 0.01, 0.12
 item_orientation			= 0, 0, 0
-item_visual					= dynamics\zpf\meat_flesh_cooked.ogf
+item_visual					= dynamics\meshes\dynamics\zpf\meat_flesh_cooked.ogf
 
 

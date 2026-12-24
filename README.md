@@ -4,7 +4,7 @@
 
 > A personal modding project. It is still being tested in game, and some item assets or poses need more work.
 
-**Quick links:** [Open a GitHub Issue](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) · [Click here to download the source ZIP](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/archive/refs/heads/main.zip)
+**Quick links:** [Open a GitHub Issue](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new) · [Click here to download the source ZIP](https://github.com/ramaasaurus/Universal_Item_Inspect_v1/archive/refs/tags/v0.5.zip)
 
 ---
 
@@ -20,17 +20,14 @@
 
 Universal Item Inspect adds an **Inspect** action so the player can view an item in hand. Inspect HUDs are configured per item; hand position, item position, and item rotation can be adjusted in the Live Editor.
 
-### Major progress
+### Current features
 
-1. **Initial prototype:** added the Inspect action with DLTX hooks (`use2_functor` and `use2_action_functor`) for food, drinks, and smoking items. The HUD uses a dummy item based on the binocular pattern.
-2. **Model and animation fixes:** borrowed hand animation references from Artifacts Inspection Redone. World models without HUD motions can crash with `model has no motion [idle]`, so a compatible HUD asset is needed.
-3. **Expanded item coverage:** the system now includes food, drinks, smoking items, mutant meat, medical supplies, and drugs.
-4. **MCM aura controls:** added a lightning aura with enable, RGB color, and brightness/opacity settings.
-5. **Live Editor:** added an MCM keybind that opens the editor while inspecting, per-item sliders for hand position, item position, and rotation, and saving of overrides to a live config file.
-6. **Per-item checklist:** the editor window has **Live Editor** and **Checklist** tabs. Checkboxes record whether an item/asset and its pose look correct; the latest state is saved per item.
-7. **Category configs:** HUD and asset mappings were split into Drinks, Smoking, Food, Mutant Food, Medical, and Drugs files for easier maintenance.
-8. **Recent medical fixes:** Chlortetracycline no longer inherits the army medkit; analgetic has its own tablet section; bandage, joint, marijuana, morphine, and the basic stimpack have updated asset mappings. Some results still need in-game confirmation.
-9. **Use while inspecting:** a configurable MCM keybind (default `F`) that, while inspecting, consumes/uses the item instantly through FDDA Redone's own use path (`perform_item_use`). No vanilla fallback (the mod requires FDDA).
+- Per-item Inspect HUDs for food, drinks, smoking items, medicine/drugs, and cooked mutant meat, organized in category configs.
+- MCM controls for the inspect aura, use/details keybinds, and an optional Live Editor. The Live Editor is Off by default; saved poses in `mod_system_uni_inspect_live.ltx` remain active and can ship with the mod.
+- Live Editor sliders for hand position, item position, and rotation, plus a per-item review checklist.
+- Native item Details window in a compact right-side portrait layout. The inspect hint shows both Use and Details keybinds.
+- FDDA plate HUD models for cooked mutant meat and distinct FDDA MRE HUD models for standard, Russian, and Ukrainian rations.
+- Inspect is disabled on raw mutant parts until suitable HUD assets are available. Some newly mapped HUD assets and poses still need in-game verification.
 
 ### Main files
 
@@ -68,12 +65,12 @@ If you find an animation bug or have suggestions for `.ltx` configs, `.ogf`/`.om
 1. [x] Add an honest contribution note: “Please don't expect too much, though; I can't code.”
 2. [x] Make the **Issue** text a blue clickable Markdown link that opens the new Issue page.
 3. [x] Add a “Click here” download link to the source ZIP on branch `main`.
-4. [ ] Add food, drink, and medicine items missing from the current list.
-5. [ ] Add new categories for item types beyond the current focus.
-6. [ ] Adjust item-in-hand positions in the Live Editor and mark confirmed results in the checklist.
-7. [ ] Consider splitting more logic/config by category: food, drinks, medical, mutant meat, and food made from mutant meat.
-8. [ ] List items in each section whose inspect appearance is messy, uses the wrong asset, or shows no asset.
-9. [ ] Polish GitHub metadata: repository description, topics, and accurate status/download information.
+4. [ ] Verify the Details panel, ration HUD assets, and Live Editor toggle in game.
+5. [ ] Find suitable inspect idle animation references in Arrival Anomaly and check rig/motion compatibility.
+6. [ ] Add a per-item asset scale control to Live Editor and save/load its values.
+7. [ ] Find valid HUD assets for raw mutant parts before restoring Inspect to those items.
+8. [ ] Add missing food, drink, and medicine items; verify poses and assets with the checklist.
+9. [ ] Add further item categories and polish GitHub metadata when the item coverage is ready.
 
 ---
 
@@ -81,16 +78,14 @@ If you find an animation bug or have suggestions for `.ltx` configs, `.ogf`/`.om
 
 Universal Item Inspect додає дію **Inspect**, щоб гравець міг розглядати предмет у руці. HUD огляду налаштовується для кожного предмета; положення рук, положення предмета та його обертання можна змінювати у Live Editor.
 
-### Основні етапи
+### Поточні функції
 
-1. **Початковий прототип:** додано дію Inspect через DLTX-хуки (`use2_functor` і `use2_action_functor`) для їжі, напоїв і предметів для куріння. HUD побудовано на схемі фіктивного предмета з бінокля.
-2. **Виправлення моделей та анімацій:** використано посилання на анімації рук з Artifacts Inspection Redone. Звичайні моделі світу без HUD-анімацій можуть спричинити виліт `model has no motion [idle]`, тому потрібна сумісна HUD-модель.
-3. **Розширення списку предметів:** система тепер охоплює їжу, напої, предмети для куріння, м'ясо мутантів, медичні засоби та ліки.
-4. **Налаштування аури в MCM:** додано блискавичну ауру з параметрами увімкнення, кольору RGB і яскравості/прозорості.
-5. **Live Editor:** додано клавішу в MCM для відкриття редактора під час огляду, повзунки окремо для положення рук, положення предмета й обертання, а також збереження змін у live-конфіг.
-6. **Чеклист для кожного предмета:** вікно має вкладки **Live Editor** і **Checklist**. Прапорці позначають, чи правильні предмет/модель і поза; останній стан зберігається для кожного предмета.
-7. **Конфіги за категоріями:** зіставлення HUD і моделей розділено на Drinks, Smoking, Food, Mutant Food, Medical та Drugs, щоб їх було легше підтримувати.
-8. **Останні виправлення медичних предметів:** Chlortetracycline більше не успадковує HUD армійської аптечки; для analgetic створено окрему секцію з таблеткою; оновлено зіставлення моделей для бандажа, joint, marijuana, morphine та звичайного stimpack. Частину змін ще треба перевірити у грі.
+- Персональні HUD Inspect для їжі, напоїв, предметів для куріння, ліків і готового м'яса мутантів; конфіги розділені за категоріями.
+- Налаштування аури, клавіш Use/Details і необов'язкового Live Editor у MCM. Live Editor вимкнений за замовчуванням; записані пози з `mod_system_uni_inspect_live.ltx` залишаються активними.
+- Повзунки положення рук, предмета й обертання та чеклист для кожного предмета.
+- Вбудоване вікно Details у компактному макеті праворуч. Підказка Inspect показує клавіші Use і Details.
+- Для готового м'яса використовуються plate HUD-моделі FDDA, а для стандартного, російського й українського раціону — окремі MRE HUD-моделі FDDA.
+- Inspect вимкнений для сирих частин мутантів, доки не буде знайдено відповідні HUD-моделі. Частину моделей і поз ще потрібно перевірити у грі.
 
 ### Основні файли
 
@@ -128,34 +123,11 @@ Universal Item Inspect додає дію **Inspect**, щоб гравець мі
 1. [x] Додати чесне застереження для тих, хто хоче допомогти: «Але не очікуйте забагато — я не вмію програмувати».
 2. [x] Зробити слово **Issue** синім клікабельним Markdown-посиланням на сторінку створення нового Issue.
 3. [x] Додати посилання «Click here» на ZIP із вихідним кодом гілки `main`.
-4. [ ] Додати відсутні предмети їжі, напої та ліки до поточного списку.
-5. [ ] Створити нові категорії для інших типів предметів.
-6. [ ] Налаштувати положення предметів у руці через Live Editor і позначити перевірені результати у чеклисті.
-7. [ ] Розглянути подальший поділ логіки/конфігів за категоріями: їжа, напої, медичні предмети, м'ясо мутантів і страви з м'яса мутантів.
-8. [ ] Скласти список предметів у кожній секції з поганим виглядом, неправильною моделлю або без моделі під час огляду.
-9. [ ] Упорядкувати метадані GitHub: короткий опис репозиторію, topics і точну інформацію про статус/завантаження.
+4. [ ] Перевірити у грі вікно Details, моделі раціонів і перемикач Live Editor.
+5. [ ] Знайти придатні анімації inspect idle у Arrival Anomaly та перевірити сумісність rig/motion.
+6. [ ] Додати в Live Editor масштаб asset окремо для кожного предмета та збереження значень.
+7. [ ] Знайти сумісні HUD-моделі для сирих частин мутантів перед поверненням Inspect.
+8. [ ] Додати відсутні їжу, напої та ліки; перевірити моделі й пози через checklist.
+9. [ ] Додати інші категорії та впорядкувати метадані GitHub після розширення списку предметів.
 
 ---
-
-## Bahasa Indonesia
-
-Catatan pengembangan, konfigurasi `.ltx`, dan log untuk fitur inspeksi item di S.T.A.L.K.E.R. Anomaly / G.A.M.M.A.
-
-- **Status saat ini:** Beta / WIP — **sebagian sudah berfungsi.** Tombol inspeksi sudah muncul dan beberapa item sudah bisa dijalankan.
-- **Kendala yang masih ada:** Posisi, aset, atau animasi beberapa item belum pas; masih dalam tahap perbaikan.
-- **File target utama:** `mod_system_uni_inspect.ltx` (beserta penyesuaian HUD & posisi/orientasi per item).
-- **Catatan cache:** `dltx_use_cache 1` aktif di G.A.M.M.A. — pastikan perubahan config `.ltx` benar-benar terbaca saat tes ulang di game.
-- **Referensi & tools:** `FDDA Enhanced Animations`, `Artifacts Inspection Redone (1.3)`, `Blender 5.2 LTS` (`blender-xray v2.47.0`), `VS Code` (`AziatkaVictor.ltx-support`), `Google Antigravity`, `OMF Editor`, `OGF Editor`.
-
-### Log Progres
-
-| Tanggal | Perubahan | Hasil / Log | Langkah Selanjutnya |
-| :--- | :--- | :--- | :--- |
-| 2026-12-23 | Tes awal `item_visual = dynamics\devices\dev_bred\dev_bred.ogf` pada `[uni_insp_bread_anm_hud]` | Crash di `level fake_start` (`attachable_hud_item::load`) | Ganti sementara ke `.ogf` HUD referensi |
-| 2026-12-23 | Pengeditan lanjutan konfigurasi mod dengan bantuan Google Antigravity | Tombol inspeksi sudah muncul; sebagian item belum pas | Rapikan animasi serta posisi/orientasi item |
-| 2026-12-24 | Rapikan log/README; rokok → `smokes\joint.ogf` / `smokes\handroll.ogf`; hapus `anm_*` kosong ransum; tambah `stroganina`; `jgut` → `bandage_hud` | Rokok tak lagi tampil sebagai roti; ransum tak lagi crash | Konfirmasi `stroganina` di game; tes semua perubahan |
-| 2026-12-24 | Fitur use saat inspect: keybind MCM (default `F`) → `perform_item_use` (FDDA, tanpa fallback vanilla) | Item terpakai + animasi FDDA Redone saat inspect | Konfirmasi di game |
-
-### Kontribusi
-
-Kalau kamu menemukan bug animasi atau punya saran perbaikan (konfigurasi `.ltx`, referensi `.ogf`/`.omf`, atau skrip), silakan buka **Issue** dengan menyertakan nama item, deskripsi masalah, atau potongan log `xray_*.log` jika terjadi crash.
