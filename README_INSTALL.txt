@@ -46,8 +46,7 @@ FITUR TAMBAHAN:
 - Live Editor: tombol pintas di MCM membuka editor saat memeriksa item. Ada
   slider untuk posisi tangan, posisi item, dan rotasi; hasilnya disimpan ke
   mod_system_uni_inspect_live.ltx.
-- Checklist: tab "Live Editor" dan "Checklist". Kotak centang menandai apakah
-  aset dan pose item sudah benar; kondisi terakhir disimpan per item.
+- Checklist: tab "Live Editor" dan "Checklist". Kotak centang menandai apakah aset dan posisi item sudah benar; kondisi terakhir disimpan per item.
 
 CATATAN PENTING SAAT UJI COBA PERTAMA:
 1. Jika menu "Inspect" tidak muncul atau menimpa menu lain:
@@ -72,5 +71,4 @@ Jika menemukan bug animasi atau punya saran (.ltx, referensi .ogf/.omf,
 skrip), buka Issue di GitHub:
 https://github.com/ramaasaurus/Universal_Item_Inspect_v1/issues/new
 sertakan nama item, deskripsi masalah, dan potongan log xray_*.log jika crash.
-Catatan: sebagian besar repositori ini dibuat dengan bantuan AI — silakan
-membantu, tapi jangan berharap terlalu banyak.
+Catatan: sebagian besar repositori ini dibuat dengan bantuan AI — silakan membantu, tapi jangan berharap terlalu banyak.

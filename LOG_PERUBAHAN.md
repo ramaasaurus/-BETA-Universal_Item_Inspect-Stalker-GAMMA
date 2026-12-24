@@ -94,3 +94,24 @@ Item makanan baru ini ditambahkan di tiga berkas:
 | `uni_inspect.script` | `use_inspected_item()` + deteksi keybind + `cur_item_object` |
 | `uni_inspect_mcm.script` | default + grup MCM `use` |
 | `st_uni_inspect.xml` | 3 string MCM baru |
+
+## Test 3 — 2026-12-24 (WIB)
+
+### A. Perbaiki crash: model HUD stimpack tidak ada
+- **Root cause:** `GAME-LOG.log` (crash `2026-12-24_15-03-30`) -> FATAL
+  `could not create model dynamics\meds\stimulator_1_hud.ogf, section
+  uni_insp_stimpack_anm_hud` saat `level fake_start` / actor init.
+  Folder `dynamics\meds` tidak ada di profil AMBASING.
+- **Perbaikan:** `item_visual` pada `uni_insp_stimpack_anm_hud` ->
+  `dynamics\weapons\wpn_eat\injectors\wpn_injector_big_stimpack_army_hud.ogf`
+  (model valid, sama dengan `stimpack_army`).
+- **Catatan:** plain stimpack kini tampil big-injector (agak besar); aman, tak crash.
+
+| File | Perubahan |
+| :--- | :--- |
+| `mod_system_uni_inspect_medical.ltx` | `uni_insp_stimpack_anm_hud` -> `wpn_injector_big_stimpack_army_hud.ogf` |
+| `mod_system_uni_inspect_live.ltx` | `uni_insp_stimpack_anm_hud` -> `wpn_injector_big_stimpack_army_hud.ogf` |
+
+### Perlu konfirmasi in-game
+- Reload profil AMBASING -> tak ada crash saat load (actor init HUD stimpack).
+- Inspect stimpack / makanan mutant -> tekan F -> animasi makan & item berkurang.
